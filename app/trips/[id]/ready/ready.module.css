@@ -1,0 +1,62 @@
+/* S-04 목록 준비 완료 (docs/wireframe/source/S04-ready.dc.html 배치 그대로) */
+.screen {
+  min-height: 100dvh;
+  background: var(--surface-2);
+}
+.inner {
+  max-width: 480px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding: 40px 16px calc(20px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  color: var(--navy);
+}
+.top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+.title {
+  margin: 4px 0 0;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+.summary {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-3);
+}
+.first {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.firstHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+.firstLabel {
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.firstDate {
+  font-size: 13px;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+.spacer {
+  flex-grow: 1;
+}
+.bottom {
+  display: flex;
+  justify-content: center;
+}

@@ -17,3 +17,5 @@
 | 2026-12-10 | 개발설계서.md | 11장 표, 표 아래 설명 | 9번(DB 테이블·함수 반영 방식: SQL 파일을 supabase/migrations에 두고 대시보드 SQL Editor로 실행)을 더하고, 표 아래 설명을 "6\~7번은 12월 9일, 8\~9번은 12월 10일 개발을 시작하며 정했다."로 고침 | DB 반영 방식 결정(decisions.md D-009) |  |
 | 2026-12-10 | 개발설계서.md | 6장 "들어오는 순서" 첫 항목 아래 | "응답을 기다리는 동안은 S-01과 같은 하늘색 배경만 보여주고, 응답이 오면 S-01을 보여주거나 /home으로 보낸다. 서버가 응답하지 못하면 S-01을 보여준다."를 한 줄 더함 | 첫 화면 대기 중 모습 결정(decisions.md D-010) |  |
 | 2026-12-10 | 개발설계서.md | 8장 "GA4" 마지막 항목 아래 | "GA4 속성의 \"사용자 제공 데이터 수집\"은 끈다. …(기능명세서 4장 9번)와 맞지 않는다."를 한 줄 더함 | GA4 사용자 제공 데이터 수집 끄기 결정(decisions.md D-011) |  |
+| 2026-12-10 | design-system/components/Input/README.md | 마지막 줄 아래 | 날짜 칸은 type="date"로 기기 기본 달력을 쓰고 min·max로 범위를 정한다는 줄을 더함 | 날짜 고르는 방식 결정(decisions.md D-012) |  |
+| 2026-12-10 | design-system/components/CountryChoice/README.md | 마지막 줄 아래 | "onBaliChange(bali): 발리에도 가요 체크를 바꿀 때 부른다." 줄을 더함 | 발리 체크를 누를 수 있게 props 추가(decisions.md D-013) |  |

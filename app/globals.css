@@ -11,3 +11,30 @@ body {
   background: var(--surface-2);
   overflow-x: hidden;
 }
+
+/* 화면에는 안 보이고 화면 읽기 프로그램에만 읽히는 요소 */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 날짜 칸: 기기 기본 달력을 쓰고(decisions.md D-012), 브라우저가 그리는 달력 아이콘 대신 디자인 시스템 아이콘을 둔다 */
+.inp input[type="date"] {
+  -webkit-appearance: none;
+  appearance: none;
+  min-height: 1.4em;
+  cursor: pointer;
+}
+.inp input[type="date"]::-webkit-calendar-picker-indicator {
+  display: none;
+}
+.inp input[type="date"]::-webkit-date-and-time-value {
+  text-align: left;
+}

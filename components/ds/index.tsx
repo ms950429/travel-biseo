@@ -1,7 +1,7 @@
 // 디자인 시스템 컴포넌트 (docs/design-system/components/bundle.js를 TSX로 옮김).
 // 이름, props, 클래스 이름, 마크업은 원본 그대로 둔다. 스타일은 app/bundle.css.
 // 필요한 화면을 만들 때마다 원본에서 하나씩 옮겨 더한다.
-import type { ButtonHTMLAttributes, ReactNode } from "react";
+import type { ButtonHTMLAttributes, MouseEvent, ReactNode } from "react";
 import { ICONS, LOGO_MINT, LOGO_NAVY } from "./paths";
 
 export function cx(...args: (string | false | null | undefined)[]): string {
@@ -134,6 +134,310 @@ export function Notice(p: { tone?: "warn" | "error" | "privacy"; title?: ReactNo
       <b>{p.title}</b>
       {p.children ? <br /> : null}
       {p.children}
+    </div>
+  );
+}
+
+/* ---------- 배지 ---------- */
+const BADGE: Record<string, string> = {
+  day: "badge-day",
+  today: "badge-today",
+  past: "badge-past",
+  late: "badge-past",
+  done: "badge-done",
+  live: "badge-live",
+  ended: "badge-end",
+};
+export function Badge(p: { tone?: "day" | "today" | "past" | "late" | "done" | "live" | "ended"; children?: ReactNode }) {
+  return <span className={cx("badge", BADGE[p.tone || "day"])}>{p.children}</span>;
+}
+
+/* ---------- 입력칸 ---------- */
+// 원본 props에 type·min·max·onClick을 더했다(decisions.md D-012: 날짜는 휴대폰 기본 달력).
+export function Input(p: {
+  label?: string;
+  value?: string;
+  onChange?: (value: string) => void;
+  state?: "default" | "focus" | "error" | "disabled";
+  aux?: ReactNode;
+  icon?: string;
+  message?: ReactNode;
+  placeholder?: string;
+  id?: string;
+  type?: string;
+  min?: string;
+  max?: string;
+  onClick?: (e: MouseEvent<HTMLInputElement>) => void;
+}) {
+  const state = p.state || "default";
+  const id = p.id || "in-" + (p.label || "").replace(/\s/g, "");
+  return (
+    <div className="field">
+      {p.label ? (
+        <label className="lab" htmlFor={id}>
+          {p.label}
+        </label>
+      ) : null}
+      <div className={cx("inp", state === "focus" && "focus", state === "error" && "err", state === "disabled" && "dis")}>
+        <input
+          id={id}
+          type={p.type}
+          min={p.min}
+          max={p.max}
+          value={p.value ?? ""}
+          readOnly={!p.onChange}
+          disabled={state === "disabled"}
+          placeholder={p.placeholder}
+          aria-invalid={state === "error" ? "true" : undefined}
+          onChange={p.onChange && ((e) => p.onChange!(e.target.value))}
+          onClick={p.onClick}
+        />
+        {p.aux ? <span className="aux">{p.aux}</span> : null}
+        {p.icon ? <Icon name={p.icon} size={18} /> : null}
+      </div>
+      {p.message ? <div className={state === "error" ? "err-t" : "help-t"}>{p.message}</div> : null}
+    </div>
+  );
+}
+
+/* ---------- 국가 선택 ---------- */
+const COUNTRY_OPTIONS = ["일본", "중국", "베트남", "미국", "인도네시아"];
+// 원본 props에 onBaliChange를 더했다(decisions.md D-013).
+export function CountryChoice(p: {
+  label?: string;
+  value?: string | null;
+  onChange?: (country: string) => void;
+  bali?: boolean;
+  onBaliChange?: (bali: boolean) => void;
+}) {
+  return (
+    <div className="field">
+      <div className="lab">{p.label || "어디로 가세요?"}</div>
+      <div className="ctry" role="radiogroup" aria-label="국가">
+        {COUNTRY_OPTIONS.map((c) => {
+          const on = c === p.value;
+          return (
+            <button key={c} type="button" role="radio" aria-checked={on} className={cx("ctry-o", on && "on")} onClick={() => p.onChange && p.onChange(c)}>
+              {c}
+              <span className="mark">{on ? <CheckMark size={14} /> : null}</span>
+            </button>
+          );
+        })}
+      </div>
+      {p.value === "인도네시아" ? (
+        <label className="sub-check">
+          <input
+            type="checkbox"
+            className="sr-only"
+            checked={!!p.bali}
+            onChange={(e) => p.onBaliChange && p.onBaliChange(e.target.checked)}
+          />
+          <span className={cx("cb", p.bali && "on")}>{p.bali ? <CheckMark /> : null}</span>발리에도 가요
+        </label>
+      ) : null}
+    </div>
+  );
+}
+
+/* ---------- 선택 칩 ---------- */
+export function OptionChips(p: {
+  label: string;
+  hint?: string;
+  options: readonly string[];
+  value?: string | readonly string[] | null;
+  multiple?: boolean;
+  onChange?: (option: string) => void;
+}) {
+  const multiple = !!p.multiple;
+  const value = p.value || (multiple ? [] : null);
+  return (
+    <div className="field">
+      <div className="lab">
+        {p.label}
+        {p.hint ? <span className="lab-hint">{p.hint}</span> : null}
+      </div>
+      <div className="opts" role={multiple ? "group" : "radiogroup"} aria-label={p.label}>
+        {p.options.map((o) => {
+          const on = multiple ? (value as readonly string[]).indexOf(o) >= 0 : value === o;
+          return (
+            <button key={o} type="button" role={multiple ? "checkbox" : "radio"} aria-checked={on} className={cx("opt", on && "on")} onClick={() => p.onChange && p.onChange(o)}>
+              {multiple && on ? <Icon name="check" size={14} strokeWidth={3} /> : null}
+              {o}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+/* ---------- 준비 항목 한 줄 ---------- */
+export function ChecklistItem(p: {
+  title: string;
+  why?: string | null;
+  status?: "upcoming" | "today" | "past" | "late" | "done";
+  date?: string;
+  due?: string;
+  mode?: "normal" | "select" | "readonly" | "preview";
+  selected?: boolean;
+  custom?: boolean;
+  onToggle?: () => void;
+  onOpen?: () => void;
+  onSelect?: () => void;
+}) {
+  let status = p.status || "upcoming";
+  if (status === "late") status = "past";
+  const date = p.date || p.due;
+  const mode = p.mode || "normal";
+  const done = status === "done";
+  let box: ReactNode;
+  if (mode === "preview") {
+    box = null;
+  } else if (mode === "select") {
+    box = (
+      <span className={cx("selm", p.selected && "on")} role="checkbox" aria-checked={!!p.selected} aria-label={p.title + " 선택"}>
+        {p.selected ? <CheckMark size={14} /> : null}
+      </span>
+    );
+  } else {
+    box = (
+      <button
+        type="button"
+        className="cb-hit"
+        role="checkbox"
+        aria-checked={done}
+        aria-disabled={mode === "readonly" ? "true" : undefined}
+        aria-label={p.title + " 완료"}
+        onClick={(e) => {
+          e.stopPropagation();
+          if (mode !== "readonly" && p.onToggle) p.onToggle();
+        }}
+      >
+        <span className={cx("cb", done && "on", mode === "readonly" && "ro")}>{done ? <CheckMark /> : null}</span>
+      </button>
+    );
+  }
+  const end: ReactNode[] = [];
+  if (status === "today") end.push(<Badge key="b" tone="today">오늘 할 일</Badge>);
+  if (status === "past") end.push(<Badge key="b" tone="past">이전 할 일</Badge>);
+  if (done) end.push(<Badge key="b" tone="done">완료</Badge>);
+  if (status === "past" && date) end.push(<span key="d" className="due">{date}</span>);
+  return (
+    <div
+      className={cx("item", done && "done", mode === "select" && p.selected && "sel", mode === "readonly" && "ro", mode === "preview" && "item-pv")}
+      onClick={mode === "preview" ? undefined : mode === "select" ? p.onSelect : p.onOpen}
+    >
+      {box}
+      <div className="item-body">
+        <div className="item-title">
+          {p.title}
+          {p.custom ? <span className="tag-custom">직접 추가</span> : null}
+        </div>
+        {p.why ? <div className="why">{p.why}</div> : null}
+      </div>
+      <div className="item-end">{end}</div>
+    </div>
+  );
+}
+
+/* ---------- 알림 켜기 안내 카드 ---------- */
+export function NotificationPrompt(p: { state?: "off" | "blocked" | "ios"; time?: string; onAction?: () => void }) {
+  const state = p.state || "off";
+  if (state === "blocked") {
+    return (
+      <div className="prompt">
+        <div className="prompt-h">
+          <span className="ico ico-danger">
+            <Icon name="bellOff" size={18} />
+          </span>
+          <div>
+            <div className="prompt-t">알림이 차단돼 있어요</div>
+            <div className="prompt-d">이 기기에서는 여행비서가 다시 물어볼 수 없어요. 브라우저에서 직접 켜 주세요.</div>
+          </div>
+        </div>
+        <ol className="steps">
+          <li>
+            주소창 왼쪽 <b>사이트 정보</b>를 눌러요
+          </li>
+          <li>
+            <b>권한 → 알림</b>을 눌러요
+          </li>
+          <li>
+            <b>허용</b>으로 바꿔요
+          </li>
+        </ol>
+      </div>
+    );
+  }
+  if (state === "ios") {
+    return (
+      <div className="prompt">
+        <div className="prompt-h">
+          <span className="ico ico-navy">
+            <Icon name="share" size={16} />
+          </span>
+          <div>
+            <div className="prompt-t">아이폰은 홈 화면 아이콘으로 열어야 알림을 받아요</div>
+            <div className="prompt-d">홈 화면에 추가한 여행비서 아이콘으로 열면 알림을 켤 수 있어요.</div>
+          </div>
+        </div>
+        <Button variant="secondary" full onClick={p.onAction}>
+          추가하는 방법 보기
+        </Button>
+      </div>
+    );
+  }
+  return (
+    <div className="prompt">
+      <div className="prompt-h">
+        <span className="ico">
+          <Icon name="bell" size={18} />
+        </span>
+        <div>
+          <div className="prompt-t">챙길 날에 알려드릴까요?</div>
+          <div className="prompt-d">
+            {"권장 날짜 " + (p.time || "오전 9시") + "에 알려드려요."}
+            <br />
+            못 끝낸 일은 다음에 다시 알려드려요.
+          </div>
+        </div>
+      </div>
+      <Button full onClick={p.onAction}>
+        알림 켜기
+      </Button>
+    </div>
+  );
+}
+
+/* ---------- 확인 팝업 ---------- */
+export function Dialog(p: {
+  message: ReactNode;
+  detail?: ReactNode;
+  confirmLabel?: string;
+  cancelLabel?: string;
+  danger?: boolean;
+  onConfirm?: () => void;
+  onCancel?: () => void;
+  inline?: boolean;
+}) {
+  return (
+    <div className={cx("scrim", p.inline ? "scrim-inline" : "scrim-fixed")}>
+      <div className="dlg" role="dialog" aria-modal="true">
+        <p>
+          {p.message}
+          {p.detail ? <small>{p.detail}</small> : null}
+        </p>
+        <div className="btns">
+          {p.cancelLabel ? (
+            <Button variant="secondary" onClick={p.onCancel}>
+              {p.cancelLabel}
+            </Button>
+          ) : null}
+          <Button variant={p.danger ? "danger" : "primary"} onClick={p.onConfirm}>
+            {p.confirmLabel || "확인"}
+          </Button>
+        </div>
+      </div>
     </div>
   );
 }

@@ -1,0 +1,32 @@
+[
+  {
+    "country": "일본",
+    "passport_text": "여행 기간",
+    "medicine_url": "https://www.mhlw.go.jp/english/policy/health-medical/pharmaceuticals/01.html",
+    "official_url": "https://www.vjw.digital.go.jp"
+  },
+  {
+    "country": "중국",
+    "passport_text": "여행 기간",
+    "medicine_url": "https://0404.go.kr/bbs/safetyNtc/2347895/detail2?ntnCd=189",
+    "official_url": "https://kr.china-embassy.gov.cn/kor/lsfw/lszj/202612/t20261202_12071714.htm"
+  },
+  {
+    "country": "베트남",
+    "passport_text": "6개월",
+    "medicine_url": "https://www.mofa.go.kr/vn-ko/brd/m_27022/view.do?seq=1339325",
+    "official_url": "https://prearrival.immigration.gov.vn"
+  },
+  {
+    "country": "미국",
+    "passport_text": "여행 기간",
+    "medicine_url": "https://www.fda.gov/industry/import-basics/personal-importation",
+    "official_url": "https://esta.cbp.dhs.gov"
+  },
+  {
+    "country": "인도네시아",
+    "passport_text": "6개월",
+    "medicine_url": "https://www.mhlw.go.jp/content/11120000/001255201.pdf",
+    "official_url": "https://evisa.imigrasi.go.id"
+  }
+]

@@ -1,0 +1,64 @@
+/* S-03 여행 만들기 (docs/wireframe/source/S03-create.dc.html 배치 그대로) */
+.screen {
+  min-height: 100dvh;
+  background: var(--surface);
+}
+.inner {
+  max-width: 480px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding: 8px 16px calc(24px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  color: var(--navy);
+}
+.head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 48px;
+}
+.back {
+  width: 44px;
+  height: 44px;
+  margin-left: -12px;
+  border: none;
+  background: none;
+  color: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+.dates {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.dateRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  align-items: start;
+}
+.dateHelp {
+  font-size: 13px;
+  color: var(--text-3);
+}
+.preview {
+  background: var(--surface-2);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+.preview b {
+  color: var(--navy);
+}

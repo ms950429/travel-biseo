@@ -1,0 +1,513 @@
+[
+  {
+    "id": "COM-01",
+    "name": "여권 유효기간 확인",
+    "days_before": 30,
+    "cond": {},
+    "why": "여권 남은 기간이 {여권 요건}에 못 미치면 재발급해야 하고, 발급에 근무일 기준 8일쯤 걸려요",
+    "source": "https://www.korea.kr/news/policyNewsView.do?newsId=148967234",
+    "order": 1
+  },
+  {
+    "id": "COM-02",
+    "name": "항공권 예약 정보 확인",
+    "days_before": 14,
+    "cond": {},
+    "why": "영문 이름이 여권과 다르면 탑승이 막힐 수 있어, 변경할 시간이 있을 때 확인해요",
+    "source": "항공사별 상이",
+    "order": 2
+  },
+  {
+    "id": "COM-03",
+    "name": "숙소 예약 정보 확인",
+    "days_before": 14,
+    "cond": {},
+    "why": "날짜·인원이 맞는지, 무료 취소가 언제까지인지 미리 확인해요",
+    "source": "숙소별 상이",
+    "order": 3
+  },
+  {
+    "id": "COM-04",
+    "name": "해외결제 카드·트래블카드 준비",
+    "days_before": 14,
+    "cond": {},
+    "why": "새로 발급하면 받기까지 시간이 걸리고 카드사마다 달라서 미리 준비해요",
+    "source": "카드사별 상이",
+    "order": 4
+  },
+  {
+    "id": "COM-05",
+    "name": "여행자 보험 가입",
+    "days_before": 14,
+    "cond": {},
+    "why": "항공권을 살 때 함께 가입하는 경우가 많아요. 따로 가입한다면 보장 범위를 비교할 시간을 두고 출국 전에 마쳐요",
+    "source": "보험사별 상이",
+    "order": 5
+  },
+  {
+    "id": "COM-06",
+    "name": "가져갈 약 반입 규정 확인",
+    "days_before": 14,
+    "cond": {},
+    "why": "나라마다 들여갈 수 있는 약 성분과 양이 달라요. 흔한 감기약도 성분에 따라 문제가 될 수 있으니 확인하고, 처방약은 영문 처방전을 받을 시간이 필요해요",
+    "source": "국가별 입국 요건 시트 참고",
+    "order": 6
+  },
+  {
+    "id": "COM-07",
+    "name": "환전",
+    "days_before": 7,
+    "cond": {},
+    "why": "앱으로 신청한 뒤 공항·지점에서 받으려면 수령일을 미리 정해야 해요",
+    "source": "은행별 상이",
+    "order": 7
+  },
+  {
+    "id": "COM-08",
+    "name": "eSIM·유심·로밍 준비",
+    "days_before": 7,
+    "cond": {},
+    "why": "eSIM은 QR 수령과 기기 호환 확인이, 유심은 배송 기간이 필요해요",
+    "source": "통신사·판매처별 상이",
+    "order": 8
+  },
+  {
+    "id": "COM-09",
+    "name": "현지 안전·주의사항 확인",
+    "days_before": 7,
+    "cond": {},
+    "why": "여행경보와 현지 규정을 미리 보면 준비물과 일정에 반영할 수 있어요",
+    "source": "https://www.0404.go.kr",
+    "order": 9
+  },
+  {
+    "id": "COM-10",
+    "name": "현지 날씨 확인",
+    "days_before": 3,
+    "cond": {},
+    "why": "출발 3일 전쯤이면 단기 예보로 옷을 정할 수 있어요",
+    "source": "https://www.weather.go.kr",
+    "order": 10
+  },
+  {
+    "id": "COM-11",
+    "name": "상비약 준비",
+    "days_before": 7,
+    "cond": {},
+    "why": "짐 싸는 날엔 약국에 갈 시간이 없을 수 있어 미리 사 둬요. 약은 원래 포장 그대로 기내 가방에 넣어요",
+    "source": "",
+    "order": 11
+  },
+  {
+    "id": "COM-12",
+    "name": "의류·세면도구 챙기기",
+    "days_before": 1,
+    "cond": {},
+    "why": "매일 쓰는 물건은 짐 싸는 날 한 번에 챙겨요",
+    "source": "",
+    "order": 12
+  },
+  {
+    "id": "COM-13",
+    "name": "보조배터리 기내 반입 준비",
+    "days_before": 1,
+    "cond": {},
+    "why": "위탁 수하물엔 넣을 수 없어요. 1인 2개까지 단자를 절연테이프로 막아 기내에 가져가고(100Wh를 넘으면 항공사 승인 필요), 비행 중엔 쓰거나 충전할 수 없어요",
+    "source": "https://airport.kr/ap_ko/905/subview.do",
+    "order": 13
+  },
+  {
+    "id": "COM-14",
+    "name": "액체류 기내 반입 확인",
+    "days_before": 1,
+    "cond": {},
+    "why": "기내에는 100ml 이하 용기를 1L 투명 봉투 하나에만 담을 수 있어요",
+    "source": "https://airport.kr/ap_ko/905/subview.do",
+    "order": 14
+  },
+  {
+    "id": "COM-15",
+    "name": "여권·항공권·바우처 챙기기",
+    "days_before": 1,
+    "cond": {},
+    "why": "전날 가방에 넣어 두면 당일 놓칠 일이 줄어요",
+    "source": "",
+    "order": 15
+  },
+  {
+    "id": "COM-16",
+    "name": "공항 이동·체크인 시간 확인",
+    "days_before": 1,
+    "cond": {},
+    "why": "국제선 체크인은 출발 1시간 전에 마감돼요(대한항공 기준). 수속·보안검색 대기를 생각해 이동 시간을 정해 둬요",
+    "source": "https://www.koreanair.com/contents/plan-your-travel/at-the-airport/boarding-procedure/international-flights-boarding",
+    "order": 16
+  },
+  {
+    "id": "ENT-01",
+    "name": "귀국·출국 항공권 확인",
+    "days_before": 14,
+    "cond": {
+      "country": [
+        "일본",
+        "베트남",
+        "인도네시아"
+      ]
+    },
+    "why": "입국 때 돌아가는 항공권을 요구받을 수 있어, 편도라면 미리 준비해요",
+    "source": "국가별 입국 요건 시트 참고",
+    "order": 17
+  },
+  {
+    "id": "JP-01",
+    "name": "Visit Japan Web 등록",
+    "days_before": 7,
+    "cond": {
+      "country": [
+        "일본"
+      ]
+    },
+    "why": "입국심사·세관 정보를 미리 등록하면 공항에서 QR로 진행할 수 있어요(필수 아님)",
+    "source": "https://www.vjw.digital.go.jp",
+    "order": 18
+  },
+  {
+    "id": "JP-02",
+    "name": "전원 어댑터(A형) 준비",
+    "days_before": 7,
+    "cond": {
+      "country": [
+        "일본"
+      ]
+    },
+    "why": "일본은 A형 콘센트(100V)라 한국 플러그가 맞지 않아요",
+    "source": "",
+    "order": 19
+  },
+  {
+    "id": "JP-03",
+    "name": "일본 면세 환급 방식 확인",
+    "days_before": 1,
+    "cond": {
+      "country": [
+        "일본"
+      ],
+      "style": [
+        "쇼핑"
+      ]
+    },
+    "why": "2026년 11월부터 매장에서 세금을 낸 뒤 출국 때 세관 확인을 받고 환급받아요. 여권을 꼭 지참해요",
+    "source": "https://www.japan.travel/ko/kr/topic/2026nyeon-11weol-1ilbuteo-sobise-myeonse-jedoga-byeongyeongdoebnida/",
+    "order": 20
+  },
+  {
+    "id": "CN-01",
+    "name": "중국 무비자 입국 조건 확인",
+    "days_before": 30,
+    "cond": {
+      "country": [
+        "중국"
+      ]
+    },
+    "why": "2028년 12월 31일까지 30일 무비자예요. 관광·비즈니스·친지 방문·교류·경유 목적의 일반여권만 해당하고, 30일을 넘기면 비자가 필요해 발급 시간이 걸려요",
+    "source": "https://kr.china-embassy.gov.cn/kor/lsfw/lszj/202612/t20261202_12071714.htm",
+    "order": 21
+  },
+  {
+    "id": "CN-02",
+    "name": "현지 결제앱 준비",
+    "days_before": 7,
+    "cond": {
+      "country": [
+        "중국"
+      ]
+    },
+    "why": "모바일 결제가 많아, 알리페이·위챗페이에 해외 카드를 미리 연결하고 본인 인증을 마쳐 둬요",
+    "source": "",
+    "order": 22
+  },
+  {
+    "id": "CN-03",
+    "name": "전원 어댑터 준비",
+    "days_before": 7,
+    "cond": {
+      "country": [
+        "중국"
+      ]
+    },
+    "why": "중국은 A·I형 콘센트라 한국 플러그가 맞지 않을 수 있어요",
+    "source": "",
+    "order": 23
+  },
+  {
+    "id": "VN-01",
+    "name": "사전 입국신고",
+    "days_before": 3,
+    "cond": {
+      "country": [
+        "베트남"
+      ]
+    },
+    "why": "도착 72시간 전부터 온라인으로 미리 신고할 수 있어요(권장 사항)",
+    "source": "https://prearrival.immigration.gov.vn",
+    "order": 24
+  },
+  {
+    "id": "US-01",
+    "name": "ESTA 신청",
+    "days_before": 30,
+    "cond": {
+      "country": [
+        "미국"
+      ]
+    },
+    "why": "승인 없이는 탑승할 수 없고 승인이 늦어질 수 있어요. 공식 사이트에서만 신청해요($40)",
+    "source": "https://esta.cbp.dhs.gov",
+    "order": 25
+  },
+  {
+    "id": "US-02",
+    "name": "전원 어댑터(A형) 준비",
+    "days_before": 7,
+    "cond": {
+      "country": [
+        "미국"
+      ]
+    },
+    "why": "미국은 A·B형 콘센트(120V)라 한국 플러그가 맞지 않아요",
+    "source": "",
+    "order": 26
+  },
+  {
+    "id": "ID-01",
+    "name": "e-VOA(전자 도착비자) 신청",
+    "days_before": 7,
+    "cond": {
+      "country": [
+        "인도네시아"
+      ]
+    },
+    "why": "도착 14일 전부터 48시간 전까지 신청할 수 있어요. 공항 도착비자로 대신할 수도 있어요",
+    "source": "https://evisa.imigrasi.go.id",
+    "order": 27
+  },
+  {
+    "id": "ID-02",
+    "name": "All Indonesia 도착카드 작성",
+    "days_before": 3,
+    "cond": {
+      "country": [
+        "인도네시아"
+      ]
+    },
+    "why": "도착 3일 전부터 작성할 수 있고, 입국 때 꼭 필요해요(무료)",
+    "source": "https://allindonesia.imigrasi.go.id",
+    "order": 28
+  },
+  {
+    "id": "BAL-01",
+    "name": "발리 관광세 납부",
+    "days_before": 7,
+    "cond": {
+      "bali": true
+    },
+    "why": "1인 IDR 150,000을 공식 사이트에서 미리 내면 도착 후 줄을 서지 않아도 돼요",
+    "source": "https://lovebali.baliprov.go.id",
+    "order": 29
+  },
+  {
+    "id": "CMP-01",
+    "name": "아이 여권 유효기간 확인",
+    "days_before": 30,
+    "cond": {
+      "companion": [
+        "아이 동반 가족"
+      ]
+    },
+    "why": "아이도 본인 여권이 있어야 하고, 만 18세 미만 여권은 유효기간이 5년이라 만료됐을 수 있어요",
+    "source": "https://www.easylaw.go.kr/CSA/template/hwp/csm/894/2-1-1-21/parsed/content.view.html",
+    "order": 30
+  },
+  {
+    "id": "CMP-02",
+    "name": "아이 상비약 준비",
+    "days_before": 7,
+    "cond": {
+      "companion": [
+        "아이 동반 가족"
+      ]
+    },
+    "why": "해열제처럼 아이에게 맞는 약은 현지에서 구하기 어려워 미리 사 둬요. 원래 포장 그대로 기내 가방에 넣어요",
+    "source": "",
+    "order": 31
+  },
+  {
+    "id": "CMP-03",
+    "name": "항공사 아동 서비스 신청",
+    "days_before": 7,
+    "cond": {
+      "companion": [
+        "아이 동반 가족"
+      ]
+    },
+    "why": "아동식·유모차 위탁 같은 서비스는 출발 전 신청 마감이 있어요",
+    "source": "항공사별 상이",
+    "order": 32
+  },
+  {
+    "id": "CMP-04",
+    "name": "평소 복용약 넉넉히 준비",
+    "days_before": 14,
+    "cond": {
+      "companion": [
+        "부모님 동반 가족"
+      ]
+    },
+    "why": "일정보다 넉넉히 처방받고 영문 처방전도 받으려면 병원에 다녀올 시간이 필요해요",
+    "source": "",
+    "order": 33
+  },
+  {
+    "id": "CMP-05",
+    "name": "공항 교통약자 서비스 신청",
+    "days_before": 7,
+    "cond": {
+      "companion": [
+        "부모님 동반 가족"
+      ]
+    },
+    "why": "휠체어 등 공항·기내 도움은 항공사에 미리 신청해야 해요",
+    "source": "항공사별 상이",
+    "order": 34
+  },
+  {
+    "id": "CMP-06",
+    "name": "일정·숙소 가족에게 공유",
+    "days_before": 1,
+    "cond": {
+      "companion": [
+        "혼자"
+      ]
+    },
+    "why": "혼자 갈 땐 연락이 닿지 않을 때를 대비해 일정과 숙소를 남겨 둬요",
+    "source": "",
+    "order": 35
+  },
+  {
+    "id": "CMP-07",
+    "name": "준비 역할 나누기",
+    "days_before": 14,
+    "cond": {
+      "companion": [
+        "친구·연인"
+      ]
+    },
+    "why": "환전·eSIM·예약을 서로 맡겼다고 생각하면 아무도 안 챙길 수 있어요. 누가 무엇을 할지 미리 나눠요",
+    "source": "",
+    "order": 36
+  },
+  {
+    "id": "STY-01",
+    "name": "교통패스·입장권 예매",
+    "days_before": 14,
+    "cond": {
+      "style": [
+        "관광·맛집"
+      ]
+    },
+    "why": "인기 시설은 날짜별 예약이 일찍 마감돼요",
+    "source": "",
+    "order": 37
+  },
+  {
+    "id": "STY-02",
+    "name": "인기 식당 예약",
+    "days_before": 14,
+    "cond": {
+      "style": [
+        "관광·맛집"
+      ]
+    },
+    "why": "예약 오픈일이 식당마다 달라 미리 확인해요",
+    "source": "",
+    "order": 38
+  },
+  {
+    "id": "STY-03",
+    "name": "수영복·선크림 준비",
+    "days_before": 7,
+    "cond": {
+      "style": [
+        "휴양"
+      ]
+    },
+    "why": "현지에서 사면 비싸거나 고르기 어렵고, 온라인으로 주문하면 배송 기간이 있어 미리 사 둬요",
+    "source": "",
+    "order": 39
+  },
+  {
+    "id": "STY-04",
+    "name": "접이식 여분 가방 챙기기",
+    "days_before": 1,
+    "cond": {
+      "style": [
+        "쇼핑"
+      ]
+    },
+    "why": "산 물건을 담을 공간을 미리 남겨 둬요",
+    "source": "",
+    "order": 40
+  },
+  {
+    "id": "STY-05",
+    "name": "귀국 면세 한도 확인",
+    "days_before": 1,
+    "cond": {
+      "style": [
+        "쇼핑"
+      ]
+    },
+    "why": "1인 USD 800(술 2L·USD 400, 향수 100ml 별도)을 넘으면 입국 때 신고해야 해요",
+    "source": "https://www.customs.go.kr/kcs/cm/cntnts/cntntsView.do?cntntsId=829&mi=2842",
+    "order": 41
+  },
+  {
+    "id": "STY-06",
+    "name": "투어·액티비티 예약",
+    "days_before": 14,
+    "cond": {
+      "style": [
+        "액티비티"
+      ]
+    },
+    "why": "인원 제한이 있는 투어는 일찍 마감돼요",
+    "source": "",
+    "order": 42
+  },
+  {
+    "id": "STY-07",
+    "name": "보험 액티비티 보장 확인",
+    "days_before": 14,
+    "cond": {
+      "style": [
+        "액티비티"
+      ]
+    },
+    "why": "스쿠버·트레킹 같은 활동은 기본 보장에서 빠질 수 있어, 가입 전에 확인해요",
+    "source": "보험사별 상이",
+    "order": 43
+  },
+  {
+    "id": "STY-08",
+    "name": "활동용 신발·장비 준비",
+    "days_before": 7,
+    "cond": {
+      "style": [
+        "액티비티"
+      ]
+    },
+    "why": "새로 사야 하는 장비는 배송을 받고 미리 신어 보거나 써 볼 시간이 필요해요",
+    "source": "",
+    "order": 44
+  }
+]
