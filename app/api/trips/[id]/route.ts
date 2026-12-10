@@ -1,11 +1,11 @@
-// GET /api/trips/:id — 여행 정보와 전체 항목 (S-04, S-06, 개발 설계서 6장)
+// GET /api/trips/:id — 여행 정보와 전체 항목 (S-04, S-06), DELETE — 여행 삭제 (S-11) (개발 설계서 6장)
 // 항목 이름·"왜 지금"·링크는 근거표의 최신 값으로 채운다(기능명세서 4장 19번).
 import { NextResponse, type NextRequest } from "next/server";
 import { db } from "@/lib/supabase";
 import { deviceIdFrom, isUuid, serverError } from "@/lib/server/device";
 import { todayKst } from "@/lib/dates";
 import { compareItems } from "@/lib/trip";
-import { ITEM_COLUMNS, notFound, toItemRow, type ItemDbRow } from "@/lib/server/items";
+import { ITEM_COLUMNS, notFound, rpcErrorResponse, toItemRow, type ItemDbRow } from "@/lib/server/items";
 import type { TripDetail } from "@/lib/types";
 
 export async function GET(req: NextRequest, ctx: RouteContext<"/api/trips/[id]">) {
@@ -38,6 +38,26 @@ export async function GET(req: NextRequest, ctx: RouteContext<"/api/trips/[id]">
     return NextResponse.json(body);
   } catch (e) {
     console.error("[api/trips/:id GET]", e);
+    return serverError();
+  }
+}
+
+// 여행 삭제: deleted_at만 채우고 trip_events에 'delete'를 남긴다(supabase delete_trip).
+// 진행 중인 여행·지난 여행 모두 지울 수 있다. 응답의 trip_status는 GA4 trip_delete에 쓴다.
+export async function DELETE(req: NextRequest, ctx: RouteContext<"/api/trips/[id]">) {
+  const deviceId = deviceIdFrom(req);
+  const { id } = await ctx.params;
+  if (!deviceId || !isUuid(id)) return notFound();
+
+  try {
+    const { data, error } = await db().rpc("delete_trip", { p_device_id: deviceId, p_trip_id: id.toLowerCase() });
+    const mapped = rpcErrorResponse(error);
+    if (mapped) return mapped;
+    if (error) throw error;
+    const trip_status = todayKst() > (data as string) ? "ended" : "live";
+    return NextResponse.json({ trip_id: id.toLowerCase(), trip_status });
+  } catch (e) {
+    console.error("[api/trips/:id DELETE]", e);
     return serverError();
   }
 }

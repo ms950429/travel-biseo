@@ -1,0 +1,40 @@
+/* S-11 여행 리스트 (docs/wireframe/source/S11-trips.dc.html, S11-edit.dc.html 배치 그대로) */
+.screen {
+  min-height: 100dvh;
+  background: var(--surface-2);
+}
+.inner {
+  max-width: 480px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding: 8px 16px calc(20px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: var(--navy);
+}
+.title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  flex-grow: 1;
+}
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.spacer {
+  flex-grow: 1;
+}
+.bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.note {
+  font-size: 13px;
+  color: var(--text-3);
+  text-align: center;
+}

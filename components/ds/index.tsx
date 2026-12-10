@@ -634,3 +634,39 @@ export function EmptyState(p: { title: string; text?: ReactNode; children?: Reac
     </div>
   );
 }
+
+/* ---------- 여행 리스트 줄 ---------- */
+export function TripRow(p: {
+  title: string;
+  sub: ReactNode;
+  status?: "live" | "ended";
+  editing?: boolean;
+  onOpen?: () => void;
+  onDelete?: () => void;
+}) {
+  const ended = p.status === "ended";
+  const body = (
+    <div className="trip-row-b">
+      <div className="trip-name">{p.title}</div>
+      <div className="trip-sub">{p.sub}</div>
+    </div>
+  );
+  const badge = <Badge tone={ended ? "ended" : "live"}>{ended ? "지난 여행" : "진행 중"}</Badge>;
+  if (p.editing) {
+    return (
+      <div className={cx("trip-row", "editing", ended && "ended")}>
+        {body}
+        {badge}
+        <Button variant="text-danger" onClick={p.onDelete} aria-label={p.title + " 삭제"}>
+          삭제
+        </Button>
+      </div>
+    );
+  }
+  return (
+    <button type="button" className={cx("trip-row", ended && "ended")} onClick={p.onOpen}>
+      {body}
+      {badge}
+    </button>
+  );
+}

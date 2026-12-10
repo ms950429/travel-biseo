@@ -58,3 +58,15 @@ export type CheckResult = {
   rec_date: DateStr;
   deadline: DateStr;
 };
+
+/** GET /api/trips?tab=live|ended — 여행 리스트(S-11)의 줄 하나 */
+export type TripListRow = {
+  trip_id: string;
+  title: string;
+  country: string;
+  depart_date: DateStr;
+  return_date: DateStr;
+  item_count: number;
+  done_count: number;
+};
+export type TripListData = { today: DateStr; trips: TripListRow[] };
