@@ -1,0 +1,13 @@
+/* 디자인 시스템 글꼴: docs/design-system/fonts → public/fonts */
+@font-face { font-family: "Noto Sans KR"; font-weight: 400; font-style: normal; font-display: swap; src: url("/fonts/NotoSansKR-400.woff2") format("woff2"); }
+@font-face { font-family: "Noto Sans KR"; font-weight: 500; font-style: normal; font-display: swap; src: url("/fonts/NotoSansKR-500.woff2") format("woff2"); }
+@font-face { font-family: "Noto Sans KR"; font-weight: 600; font-style: normal; font-display: swap; src: url("/fonts/NotoSansKR-600.woff2") format("woff2"); }
+@font-face { font-family: "Noto Sans KR"; font-weight: 700; font-style: normal; font-display: swap; src: url("/fonts/NotoSansKR-700.woff2") format("woff2"); }
+@font-face { font-family: "Noto Sans KR"; font-weight: 800; font-style: normal; font-display: swap; src: url("/fonts/NotoSansKR-800.woff2") format("woff2"); }
+
+/* 화면 배경은 surface-2 (디자인 시스템 README "색") */
+html,
+body {
+  background: var(--surface-2);
+  overflow-x: hidden;
+}

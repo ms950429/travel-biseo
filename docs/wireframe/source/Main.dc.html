@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>S-01 시작</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="ds/travelsecretary/components/bundle.css">
+<script src="ds/travelsecretary/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 360px; height: 780px; box-sizing: border-box; padding: 56px 24px 24px; display: flex; flex-direction: column; align-items: center; background: linear-gradient(180deg, #f4faff 0%, #d9ecfb 100%); font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', system-ui, sans-serif; color: #193656;">
+  <x-import component-from-global-scope="TravelSecretary.Logo" height="{{logoH}}"></x-import>
+  <p style="margin: 20px 0 0; font-size: 16px; line-height: 1.6; text-align: center; color: #34425c;">내 여행에 맞는 준비 목록을 만들고<br>챙길 날이 되면 알려드려요</p>
+  <div style="margin-top: 36px;">
+    <x-import component-from-global-scope="TravelSecretary.Character" size="{{charSize}}" src="/_blob/d504719388ab920f736155d870034abc"></x-import>
+  </div>
+  <div style="margin-top: 28px; width: 100%; display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: #34425c;">
+    <div style="display: flex; gap: 10px; align-items: center;"><span style="width: 24px; height: 24px; border-radius: 50%; background: #193656; color: #fff; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center;">1</span>국가·날짜·동반자를 고르면</div>
+    <div style="display: flex; gap: 10px; align-items: center;"><span style="width: 24px; height: 24px; border-radius: 50%; background: #193656; color: #fff; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center;">2</span>필요한 것만 담은 목록이 만들어지고</div>
+    <div style="display: flex; gap: 10px; align-items: center;"><span style="width: 24px; height: 24px; border-radius: 50%; background: #193656; color: #fff; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center;">3</span>권장 날짜마다 할 일을 알려드려요</div>
+  </div>
+  <div style="flex-grow: 1;"></div>
+  <x-import component-from-global-scope="TravelSecretary.Button" full="{{yes}}" style="width: 100%;">여행 만들기</x-import>
+  <div style="margin-top: 14px; text-align: center;">
+    <x-import component-from-global-scope="TravelSecretary.Notice" tone="privacy"></x-import>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":360,"height":780}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { yes: true, logoH: 56, charSize: 164 };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>N-01 웹 푸시 알림</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="ds/travelsecretary/components/bundle.css">
+<script src="ds/travelsecretary/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 360px; height: 780px; box-sizing: border-box; padding: 72px 12px 24px; display: flex; flex-direction: column; gap: 14px; background: linear-gradient(180deg, #193656 0%, #34425c 100%); font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', system-ui, sans-serif; color: #ffffff;">
+  <div style="text-align: center; font-size: 72px; font-weight: 700; line-height: 1; margin-bottom: 36px;">9:00</div>
+  <x-import component-from-global-scope="TravelSecretary.PushNotification" title="[일본 1/20] 오늘 할 일 6개" lines="{{oneTrip}}"></x-import>
+  <x-import component-from-global-scope="TravelSecretary.PushNotification" title="오늘 할 일이 있어요" lines="{{twoTrips}}"></x-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":360,"height":780}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      oneTrip: ['오늘 할 일: 환전 외 5개', '이전 할 일: 여권 유효기간 확인 외 2개'],
+      twoTrips: ['[일본 1/20] 오늘 할 일 1개 · 이전 할 일 3개', '[인도네시아 2/14] 오늘 할 일 2개']
+    };
+  }
+}
+</script>
+</body>
+</html>

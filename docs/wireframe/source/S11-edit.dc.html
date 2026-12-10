@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>S-11 편집 · 여행 삭제 확인</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="ds/travelsecretary/components/bundle.css">
+<script src="ds/travelsecretary/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; overflow: hidden; width: 360px; height: 780px; box-sizing: border-box; padding: 8px 16px 20px; display: flex; flex-direction: column; gap: 16px; background: #f6f9fc; font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', system-ui, sans-serif; color: #193656;">
+  <div style="display: flex; align-items: center; gap: 4px; height: 48px;">
+    <button type="button" aria-label="뒤로" style="width: 44px; height: 44px; border: none; background: none; color: #193656; display: flex; align-items: center; justify-content: center; margin-left: -12px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+    <h1 style="margin: 0; font-size: 18px; font-weight: 700; flex-grow: 1;">여행 리스트</h1>
+    <x-import component-from-global-scope="TravelSecretary.Button" variant="text">완료</x-import>
+  </div>
+  <x-import component-from-global-scope="TravelSecretary.Segment" label="여행 구분" value="live" options="{{tabs}}"></x-import>
+  <div style="display: flex; flex-direction: column; gap: 8px;">
+    <x-import component-from-global-scope="TravelSecretary.TripRow" title="일본 1/20" sub="1월 20일~23일 · D-7 · 7/26 완료" status="live" editing="{{yes}}"></x-import>
+    <x-import component-from-global-scope="TravelSecretary.TripRow" title="인도네시아 2/14" sub="2월 14일~18일 · D-32 · 0/27 완료" status="live" editing="{{yes}}"></x-import>
+  </div>
+  <x-import component-from-global-scope="TravelSecretary.Dialog" danger="{{yes}}" message="일본 1/20 여행을 목록에서 삭제할까요?" detail="이 여행의 항목도 함께 사라져요." cancel-label="취소" confirm-label="삭제"></x-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":360,"height":780}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      yes: true,
+      tabs: [{ value: 'live', label: '진행 중인 여행', count: 2 }, { value: 'ended', label: '지난 여행', count: 1 }]
+    };
+  }
+}
+</script>
+</body>
+</html>

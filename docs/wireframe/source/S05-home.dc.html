@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>S-05 홈</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="ds/travelsecretary/components/bundle.css">
+<script src="ds/travelsecretary/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 360px; min-height: 1460px; box-sizing: border-box; display: flex; flex-direction: column; background: #f6f9fc; font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', system-ui, sans-serif; color: #193656;">
+  <x-import component-from-global-scope="TravelSecretary.Header" trips="2" today="6" past="3"></x-import>
+  <div style="padding: 14px 16px 24px; display: flex; flex-direction: column; gap: 14px;">
+    <x-import component-from-global-scope="TravelSecretary.InAppBanner" trip="일본 1/20" count="6" past="3"></x-import>
+    <x-import component-from-global-scope="TravelSecretary.Notice" title="일본 1/20 출발까지 7일 남았어요.">남은 할 일을 확인해 주세요.</x-import>
+    <x-import component-from-global-scope="TravelSecretary.TripCard" title="일본 1/20" dates="1월 20일~23일" companion="친구·연인" dday="D-7" done="{{doneA}}" total="{{totalA}}" today="6" past="3">
+      <x-import component-from-global-scope="TravelSecretary.ChecklistItem" title="여권 유효기간 확인" why="여권 남은 기간이 여행 기간에 못 미치면 재발급해야 하고, 발급에 근무일 기준 8일쯤 걸려요" status="past" date="12/21"></x-import>
+      <x-import component-from-global-scope="TravelSecretary.ChecklistItem" title="숙소 예약 정보 확인" why="날짜·인원이 맞는지, 무료 취소가 언제까지인지 미리 확인해요" status="past" date="1/6"></x-import>
+      <x-import component-from-global-scope="TravelSecretary.ChecklistItem" title="해외결제 카드·트래블카드 준비" why="새로 발급하면 받기까지 시간이 걸리고 카드사마다 달라서 미리 준비해요" status="past" date="1/6"></x-import>
+      <x-import component-from-global-scope="TravelSecretary.ChecklistItem" title="환전" why="앱으로 신청한 뒤 공항·지점에서 받으려면 수령일을 미리 정해야 해요" status="today"></x-import>
+      <x-import component-from-global-scope="TravelSecretary.ChecklistItem" title="eSIM·유심·로밍 준비" why="eSIM은 QR 수령과 기기 호환 확인이, 유심은 배송 기간이 필요해요" status="today"></x-import>
+      <x-import component-from-global-scope="TravelSecretary.ChecklistItem" title="현지 안전·주의사항 확인" why="여행경보와 현지 규정을 미리 보면 준비물과 일정에 반영할 수 있어요" status="today"></x-import>
+      <x-import component-from-global-scope="TravelSecretary.ChecklistItem" title="상비약 준비" why="짐 싸는 날엔 약국에 갈 시간이 없을 수 있어 미리 사 둬요. 약은 원래 포장 그대로 기내 가방에 넣어요" status="today"></x-import>
+      <x-import component-from-global-scope="TravelSecretary.ChecklistItem" title="Visit Japan Web 등록" why="입국심사·세관 정보를 미리 등록하면 공항에서 QR로 진행할 수 있어요(필수 아님)" status="today"></x-import>
+      <x-import component-from-global-scope="TravelSecretary.ChecklistItem" title="전원 어댑터(A형) 준비" why="일본은 A형 콘센트(100V)라 한국 플러그가 맞지 않아요" status="today"></x-import>
+    </x-import>
+    <x-import component-from-global-scope="TravelSecretary.TripCard" title="인도네시아 2/14" dates="2월 14일~18일" companion="아이 동반 가족" dday="D-32" done="{{doneB}}" total="{{totalB}}" next="1월 15일"></x-import>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":360,"height":1460}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { doneA: 7, totalA: 26, doneB: 0, totalB: 27 };
+  }
+}
+</script>
+</body>
+</html>

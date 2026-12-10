@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>S-10 알림 설정</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="ds/travelsecretary/components/bundle.css">
+<script src="ds/travelsecretary/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 360px; height: 780px; box-sizing: border-box; padding: 8px 16px 20px; display: flex; flex-direction: column; gap: 16px; background: #ffffff; font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', system-ui, sans-serif; color: #193656;">
+  <div style="display: flex; align-items: center; gap: 4px; height: 48px;">
+    <button type="button" aria-label="뒤로" style="width: 44px; height: 44px; border: none; background: none; color: #193656; display: flex; align-items: center; justify-content: center; margin-left: -12px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+    <h1 style="margin: 0; font-size: 18px; font-weight: 700;">알림 설정</h1>
+  </div>
+  <div>
+    <x-import component-from-global-scope="TravelSecretary.AlertSettingRow" kind="permission" permission="granted"></x-import>
+    <x-import component-from-global-scope="TravelSecretary.AlertSettingRow" trip="일본 1/20" on="{{yes}}" hour="{{nine}}"></x-import>
+    <x-import component-from-global-scope="TravelSecretary.AlertSettingRow" trip="인도네시아 2/14" on="{{no}}" hour="{{nine}}"></x-import>
+  </div>
+  <div style="font-size: 13px; line-height: 1.6; color: #4a5a73;">오늘 할 일이 있는 날에만, 여행마다 하루 한 번 보내요.<br>아직 못 끝낸 이전 할 일도 함께 알려드려요.<br>시각이 같은 두 여행은 알림 하나로 합쳐요.<br>출발일이 지난 여행은 알림이 멈춰요.</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":360,"height":780}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { yes: true, no: false, nine: 9 };
+  }
+}
+</script>
+</body>
+</html>

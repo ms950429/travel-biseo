@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>S-02 홈 화면 추가 안내</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="ds/travelsecretary/components/bundle.css">
+<script src="ds/travelsecretary/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 360px; height: 780px; box-sizing: border-box; padding: 24px 16px; display: flex; flex-direction: column; gap: 16px; background: #f6f9fc; font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', system-ui, sans-serif; color: #193656;">
+  <x-import component-from-global-scope="TravelSecretary.Logo" height="{{logoH}}"></x-import>
+  <x-import component-from-global-scope="TravelSecretary.HomeScreenGuide"></x-import>
+  <div style="background: #ffffff; border: 1px solid #e3e9f0; border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px;">
+    <div style="font-size: 13px; font-weight: 700; color: #4a5a73;">예: Safari 아래쪽 막대</div>
+    <div style="height: 44px; border-radius: 12px; background: #eef1f5; display: flex; align-items: center; justify-content: space-around; color: #667690;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg>
+      <span style="width: 40px; height: 40px; border-radius: 50%; border: 2px solid #0f7a6b; color: #0f7a6b; display: flex; align-items: center; justify-content: center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8"></path><path d="M16 6l-4-4-4 4"></path><path d="M12 2v13"></path></svg></span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V3H6.5A2.5 2.5 0 004 5.5z"></path></svg>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect></svg>
+    </div>
+    <div style="font-size: 13px; color: #4a5a73; line-height: 1.5;">공유 버튼을 누르면 메뉴에 "홈 화면에 추가"가 있어요.<br>Chrome은 주소창 오른쪽에 공유 버튼이 있어요.</div>
+  </div>
+  <div style="flex-grow: 1;"></div>
+  <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #4a5a73; text-align: center;">웹 브라우저에서 만든 여행은 홈 화면 아이콘으로 열면 보이지 않아요.<br>홈 화면에 추가한 뒤에 여행을 만들어 주세요.</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":360,"height":780}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { logoH: 28 };
+  }
+}
+</script>
+</body>
+</html>

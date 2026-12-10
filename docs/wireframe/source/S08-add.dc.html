@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>S-08 항목 추가</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="ds/travelsecretary/components/bundle.css">
+<script src="ds/travelsecretary/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 360px; height: 780px; box-sizing: border-box; padding: 8px 16px 20px; display: flex; flex-direction: column; gap: 22px; background: #ffffff; font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', system-ui, sans-serif; color: #193656;">
+  <div style="display: flex; align-items: center; gap: 4px; height: 48px;">
+    <button type="button" aria-label="닫기" style="width: 44px; height: 44px; border: none; background: none; color: #193656; display: flex; align-items: center; justify-content: center; margin-left: -12px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18"></path><path d="M6 6l12 12"></path></svg></button>
+    <h1 style="margin: 0; font-size: 18px; font-weight: 700;">항목 추가</h1>
+    <span style="margin-left: auto; font-size: 13px; color: #4a5a73;">일본 1/20</span>
+  </div>
+  <x-import component-from-global-scope="TravelSecretary.Input" label="무엇을 챙길까요?" value="여행용 멀티탭 사기" aux="9/30" state="focus"></x-import>
+  <div style="display: flex; flex-direction: column; gap: 10px;">
+    <x-import component-from-global-scope="TravelSecretary.Input" label="언제 챙길까요?" value="2027-01-15" icon="calendar" message="오늘부터 출발일(1월 20일)까지 고를 수 있어요."></x-import>
+    <x-import component-from-global-scope="TravelSecretary.OptionChips" label="빠르게 고르기" options="{{quick}}"></x-import>
+  </div>
+  <div style="background: #f6f9fc; border-radius: 14px; padding: 12px 14px; font-size: 13px; line-height: 1.5; color: #34425c;">고른 날 홈과 알림으로 알려드려요.<br>전체 목록에서도 그 날짜에 보여드려요.</div>
+  <div style="flex-grow: 1;"></div>
+  <x-import component-from-global-scope="TravelSecretary.Button" full="{{yes}}" style="width: 100%;">추가하기</x-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":360,"height":780}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { yes: true, quick: ['내일 (1/14)', '출발 3일 전 (1/17)', '짐 싸는 날 (1/19)'] };
+  }
+}
+</script>
+</body>
+</html>

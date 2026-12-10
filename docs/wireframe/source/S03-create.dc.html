@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>S-03 여행 만들기</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="ds/travelsecretary/components/bundle.css">
+<script src="ds/travelsecretary/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 360px; min-height: 1040px; box-sizing: border-box; padding: 8px 16px 24px; display: flex; flex-direction: column; gap: 22px; background: #ffffff; font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', system-ui, sans-serif; color: #193656;">
+  <div style="display: flex; align-items: center; gap: 4px; height: 48px;">
+    <button type="button" aria-label="뒤로" style="width: 44px; height: 44px; border: none; background: none; color: #193656; display: flex; align-items: center; justify-content: center; margin-left: -12px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+    <h1 style="margin: 0; font-size: 18px; font-weight: 700;">여행 만들기</h1>
+  </div>
+  <x-import component-from-global-scope="TravelSecretary.CountryChoice" value="인도네시아" bali="{{yes}}"></x-import>
+  <div style="display: flex; flex-direction: column; gap: 6px;">
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;">
+      <x-import component-from-global-scope="TravelSecretary.Input" label="출발일" value="2027-02-14" icon="calendar"></x-import>
+      <x-import component-from-global-scope="TravelSecretary.Input" label="귀국일" value="2027-02-18" icon="calendar"></x-import>
+    </div>
+    <div style="font-size: 13px; color: #4a5a73;">출발일은 내일부터 1년 안, 여행 기간은 90일까지 정할 수 있어요.</div>
+  </div>
+  <x-import component-from-global-scope="TravelSecretary.OptionChips" label="누구와 가세요?" options="{{companions}}" value="아이 동반 가족"></x-import>
+  <x-import component-from-global-scope="TravelSecretary.OptionChips" label="어떤 여행인가요?" hint="여러 개 고를 수 있어요" multiple="{{yes}}" options="{{styles}}" value="{{picked}}"></x-import>
+  <div style="background: #f6f9fc; border-radius: 14px; padding: 12px 14px; font-size: 13px; line-height: 1.5; color: #34425c;">여행 제목은 <b style="color: #193656;">인도네시아 2/14</b>로 만들어져요. 나중에 바꿀 수 있어요.</div>
+  <x-import component-from-global-scope="TravelSecretary.Button" full="{{yes}}" style="width: 100%;">목록 만들기</x-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":360,"height":1040}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      yes: true,
+      companions: ['혼자', '친구·연인', '아이 동반 가족', '부모님 동반 가족'],
+      styles: ['관광·맛집', '휴양', '쇼핑', '액티비티'],
+      picked: ['휴양', '액티비티']
+    };
+  }
+}
+</script>
+</body>
+</html>

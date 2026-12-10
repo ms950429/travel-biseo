@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>S-06 전체 목록</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="ds/travelsecretary/components/bundle.css">
+<script src="ds/travelsecretary/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 360px; min-height: 1880px; box-sizing: border-box; padding: 8px 16px 24px; display: flex; flex-direction: column; gap: 16px; background: #f6f9fc; font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', system-ui, sans-serif; color: #193656;">
+  <div style="display: flex; align-items: center; gap: 4px; height: 48px;">
+    <button type="button" aria-label="뒤로" style="width: 44px; height: 44px; border: none; background: none; color: #193656; display: flex; align-items: center; justify-content: center; margin-left: -12px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+    <h1 style="margin: 0; font-size: 18px; font-weight: 700; flex-grow: 1;">일본 1/20</h1>
+    <x-import component-from-global-scope="TravelSecretary.Button" variant="secondary" size="sm">편집</x-import>
+    <button type="button" aria-label="여행 정보 수정" style="width: 44px; height: 44px; border: none; background: none; color: #193656; display: flex; align-items: center; justify-content: center; margin-right: -10px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"></path></svg></button>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 10px;">
+    <div style="font-size: 13px; color: #4a5a73;">1월 20일~23일 · 친구·연인 · 관광·맛집, 쇼핑 · 출발까지 D-7</div>
+    <x-import component-from-global-scope="TravelSecretary.Progress" done="{{done}}" total="{{total}}"></x-import>
+  </div>
+  <div style="display: flex; justify-content: space-between; align-items: center;">
+    <x-import component-from-global-scope="TravelSecretary.Segment" label="보기" value="all" options="{{views}}"></x-import>
+    <x-import component-from-global-scope="TravelSecretary.Button" variant="text" icon="plus">항목 추가</x-import>
+  </div>
+  <x-import component-from-global-scope="TravelSecretary.DateGroup" date="12월 21일 (월)" dday="D-30" done="0" total="1" past="{{yes}}">
+    <x-import component-from-global-scope="TravelSecretary.ChecklistItem" title="여권 유효기간 확인" why="여권 남은 기간이 여행 기간에 못 미치면 재발급해야 하고, 발급에 근무일 기준 8일쯤 걸려요" status="past" date="12/21"></x-import>
+  </x-import>
+  <x-import component-from-global-scope="TravelSecretary.DateGroup" date="1월 6일 (수)" dday="D-14" done="7" total="9" past="{{yes}}">
+    <x-import component-from-global-scope="TravelSecretary.ChecklistItem" title="항공권 예약 정보 확인" why="영문 이름이 여권과 다르면 탑승이 막힐 수 있어, 변경할 시간이 있을 때 확인해요" status="done"></x-import>
+    <x-import component-from-global-scope="TravelSecretary.ChecklistItem" title="숙소 예약 정보 확인" why="날짜·인원이 맞는지, 무료 취소가 언제까지인지 미리 확인해요" status="past" date="1/6"></x-import>
+    <x-import component-from-global-scope="TravelSecretary.ChecklistItem" title="해외결제 카드·트래블카드 준비" why="새로 발급하면 받기까지 시간이 걸리고 카드사마다 달라서 미리 준비해요" status="past" date="1/6"></x-import>
+    <x-import component-from-global-scope="TravelSecretary.ChecklistItem" title="여행자 보험 가입" why="항공권을 살 때 함께 가입하는 경우가 많아요. 따로 가입한다면 보장 범위를 비교할 시간을 두고 출국 전에 마쳐요" status="done"></x-import>
+    <x-import component-from-global-scope="TravelSecretary.ChecklistItem" title="가져갈 약 반입 규정 확인" why="나라마다 들여갈 수 있는 약 성분과 양이 달라요. 흔한 감기약도 성분에 따라 문제가 될 수 있으니 확인하고, 처방약은 영문 처방전을 받을 시간이 필요해요" status="done"></x-import>
+    <x-import component-from-global-scope="TravelSecretary.ChecklistItem" title="귀국·출국 항공권 확인" why="입국 때 돌아가는 항공권을 요구받을 수 있어, 편도라면 미리 준비해요" status="done"></x-import>
+    <x-import component-from-global-scope="TravelSecretary.ChecklistItem" title="준비 역할 나누기" why="환전·eSIM·예약을 서로 맡겼다고 생각하면 아무도 안 챙길 수 있어요. 누가 무엇을 할지 미리 나눠요" status="done"></x-import>
+    <x-import component-from-global-scope="TravelSecretary.ChecklistItem" title="교통패스·입장권 예매" why="인기 시설은 날짜별 예약이 일찍 마감돼요" status="done"></x-import>
+    <x-import component-from-global-scope="TravelSecretary.ChecklistItem" title="인기 식당 예약" why="예약 오픈일이 식당마다 달라 미리 확인해요" status="done"></x-import>
+  </x-import>
+  <x-import component-from-global-scope="TravelSecretary.DateGroup" date="1월 13일 (수)" dday="D-7" done="0" total="6" today="{{yes}}">
+    <x-import component-from-global-scope="TravelSecretary.ChecklistItem" title="환전" why="앱으로 신청한 뒤 공항·지점에서 받으려면 수령일을 미리 정해야 해요" status="today"></x-import>
+    <x-import component-from-global-scope="TravelSecretary.ChecklistItem" title="eSIM·유심·로밍 준비" why="eSIM은 QR 수령과 기기 호환 확인이, 유심은 배송 기간이 필요해요" status="today"></x-import>
+    <x-import component-from-global-scope="TravelSecretary.ChecklistItem" title="현지 안전·주의사항 확인" why="여행경보와 현지 규정을 미리 보면 준비물과 일정에 반영할 수 있어요" status="today"></x-import>
+    <x-import component-from-global-scope="TravelSecretary.ChecklistItem" title="상비약 준비" why="짐 싸는 날엔 약국에 갈 시간이 없을 수 있어 미리 사 둬요. 약은 원래 포장 그대로 기내 가방에 넣어요" status="today"></x-import>
+    <x-import component-from-global-scope="TravelSecretary.ChecklistItem" title="Visit Japan Web 등록" why="입국심사·세관 정보를 미리 등록하면 공항에서 QR로 진행할 수 있어요(필수 아님)" status="today"></x-import>
+    <x-import component-from-global-scope="TravelSecretary.ChecklistItem" title="전원 어댑터(A형) 준비" why="일본은 A형 콘센트(100V)라 한국 플러그가 맞지 않아요" status="today"></x-import>
+  </x-import>
+  <x-import component-from-global-scope="TravelSecretary.DateGroup" date="1월 15일 (금)" dday="D-5" done="0" total="1">
+    <x-import component-from-global-scope="TravelSecretary.ChecklistItem" title="여행용 멀티탭 사기" custom="{{yes}}"></x-import>
+  </x-import>
+  <x-import component-from-global-scope="TravelSecretary.DateGroup" date="1월 17일 (일)" dday="D-3" done="0" total="1" open="{{no}}"></x-import>
+  <x-import component-from-global-scope="TravelSecretary.DateGroup" date="1월 19일 (화)" dday="D-1" done="0" total="8" open="{{no}}"></x-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":360,"height":1880}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      yes: true,
+      no: false,
+      done: 7,
+      total: 26,
+      views: [{ value: 'all', label: '전체' }, { value: 'left', label: '남은 것만' }]
+    };
+  }
+}
+</script>
+</body>
+</html>

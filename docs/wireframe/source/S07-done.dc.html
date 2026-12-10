@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>S-07 완료로 표시한 뒤</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="ds/travelsecretary/components/bundle.css">
+<script src="ds/travelsecretary/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#0f7a6b}a:hover{color:#0b6256}
+</style>
+</helmet>
+<div style="width: 360px; height: 780px; box-sizing: border-box; padding: 8px 16px 20px; display: flex; flex-direction: column; gap: 18px; background: #ffffff; font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', system-ui, sans-serif; color: #193656;">
+  <div style="display: flex; align-items: center; gap: 4px; height: 48px;">
+    <button type="button" aria-label="뒤로" style="width: 44px; height: 44px; border: none; background: none; color: #193656; display: flex; align-items: center; justify-content: center; margin-left: -12px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+    <span style="font-size: 14px; color: #4a5a73;">일본 1/20</span>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 10px;">
+    <x-import component-from-global-scope="TravelSecretary.Badge" tone="done">완료</x-import>
+    <h1 style="margin: 0; font-size: 22px; font-weight: 800; line-height: 1.3;">여권 유효기간 확인</h1>
+  </div>
+  <div style="background: #f6f9fc; border-radius: 14px; padding: 12px 14px;">
+    <div style="font-size: 12px; font-weight: 600; color: #4a5a73;">권장 날짜</div>
+    <div style="font-size: 16px; font-weight: 700; margin-top: 4px;">12월 21일 (월) <span style="font-size: 13px; font-weight: 500; color: #4a5a73;">출발 D-30</span></div>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 8px;">
+    <div style="font-size: 16px; font-weight: 700;">왜 지금 챙겨야 하나요</div>
+    <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #34425c;">여권 남은 기간이 여행 기간에 못 미치면 재발급해야 하고, 발급에 근무일 기준 8일쯤 걸려요.</p>
+  </div>
+  <a href="#" style="display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 0 14px; border: 1px solid #e3e9f0; border-radius: 14px; text-decoration: none; font-size: 14px; font-weight: 700;">공식 안내 보기 <span style="font-size: 12px; font-weight: 500; color: #4a5a73;">[근거표의 공식 출처]</span></a>
+  <div style="flex-grow: 1;"></div>
+  <x-import component-from-global-scope="TravelSecretary.Button" variant="secondary" full="{{yes}}" style="width: 100%;">완료 취소</x-import>
+  <x-import component-from-global-scope="TravelSecretary.Button" variant="danger" full="{{yes}}" style="width: 100%; margin-top: -8px;">목록에서 삭제</x-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":360,"height":780}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { yes: true };
+  }
+}
+</script>
+</body>
+</html>

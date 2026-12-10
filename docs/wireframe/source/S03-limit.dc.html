@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>S-03 진행 중인 여행 2개일 때</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="ds/travelsecretary/components/bundle.css">
+<script src="ds/travelsecretary/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 360px; height: 780px; overflow: hidden; box-sizing: border-box; padding: 8px 16px 24px; display: flex; flex-direction: column; gap: 22px; background: #ffffff; font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', system-ui, sans-serif; color: #193656;">
+  <div style="display: flex; align-items: center; gap: 4px; height: 48px;">
+    <span style="width: 44px; height: 44px; margin-left: -12px; display: flex; align-items: center; justify-content: center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></span>
+    <h1 style="margin: 0; font-size: 18px; font-weight: 700;">여행 만들기</h1>
+  </div>
+  <x-import component-from-global-scope="TravelSecretary.CountryChoice"></x-import>
+  <x-import component-from-global-scope="TravelSecretary.Dialog" message="진행 중인 여행은 2개까지 준비할 수 있어요." detail="{{limitDetail}}" cancel-label="닫기" confirm-label="여행 리스트로"></x-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":360,"height":780}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { yes: true, limitDetail: '여행 리스트를 정리해 주세요.\n출발일이 지난 여행은 자동으로 빠져요.' };
+  }
+}
+</script>
+</body>
+</html>
