@@ -9,8 +9,8 @@ type W = Window & { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void }
 let initialized = false;
 
 /**
- * dataLayer에 js·config(send_page_view: false, user_id)를 넣는다.
- * gtag.js가 불리기 전에 해야 한다. config 없이 gtag.js가 먼저 불리면 기본 설정으로 page_view를 저절로 보내고 user_id도 빠진다.
+ * dataLayer에 set·js·config(send_page_view: false, user_id)를 넣는다.
+ * gtag.js가 불리기 전에 해야 한다. 이 명령 없이 gtag.js가 먼저 불리면 기본 설정으로 page_view를 저절로 보내고 user_id도 빠진다.
  */
 export function initGa() {
   if (!GA_ID) return;
@@ -26,8 +26,10 @@ export function initGa() {
         w.dataLayer!.push(arguments);
       };
     const userId = getDeviceId();
+    // set을 js보다 먼저 넣어야 한다. 이 측정 ID의 Google 태그는 js 명령(gtm.js) 때 스스로 config를 하고
+    // 뒤에 오는 config는 중복으로 무시해서, config의 send_page_view: false가 듣지 않는다(2026-12-10 확인).
+    w.gtag("set", { send_page_view: false, user_id: userId });
     w.gtag("js", new Date());
-    w.gtag("set", { user_id: userId });
     w.gtag("config", GA_ID, { send_page_view: false, user_id: userId });
     initialized = true;
   }
