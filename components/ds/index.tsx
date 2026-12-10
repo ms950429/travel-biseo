@@ -670,3 +670,82 @@ export function TripRow(p: {
     </button>
   );
 }
+
+/* ---------- 토글 ---------- */
+export function Toggle(p: { checked?: boolean; disabled?: boolean; label?: string; onChange?: (checked: boolean) => void }) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={!!p.checked}
+      aria-label={p.label}
+      disabled={p.disabled}
+      className={cx("tgl", p.checked && "on")}
+      onClick={() => p.onChange && p.onChange(!p.checked)}
+    />
+  );
+}
+
+/* ---------- 알림 시각 ---------- */
+function hourLabel(hh: number): string {
+  return (hh < 12 ? "오전 " : "오후 ") + (hh % 12 === 0 ? 12 : hh % 12) + "시";
+}
+export function TimeSelect(p: { value?: number; disabled?: boolean; label?: string; onChange?: (hour: number) => void }) {
+  const hours = Array.from({ length: 24 }, (_, i) => i);
+  return (
+    <label className={cx("sel-box", p.disabled && "dis")}>
+      <span className="sr">{p.label || "알림 시각"}</span>
+      <select value={p.value == null ? 9 : p.value} disabled={p.disabled} onChange={(e) => p.onChange && p.onChange(Number(e.target.value))}>
+        {hours.map((hh) => (
+          <option key={hh} value={hh}>
+            {hourLabel(hh)}
+          </option>
+        ))}
+      </select>
+      <Icon name="chevronDown" size={16} />
+    </label>
+  );
+}
+
+/* ---------- 알림 설정 줄 ---------- */
+export function AlertSettingRow(
+  p:
+    | { kind: "permission"; permission: "granted" | "denied" }
+    | { kind?: undefined; trip: string; on: boolean; hour: number; locked?: boolean; onToggle?: (on: boolean) => void; onHour?: (hour: number) => void },
+) {
+  if (p.kind === "permission") {
+    const ok = p.permission === "granted";
+    return (
+      <div className="set-row">
+        <div>
+          <div className="set-t">이 기기의 알림</div>
+          <div className="set-d">{ok ? "브라우저에서 알림을 허용했어요" : "브라우저에서 알림이 차단돼 있어요"}</div>
+        </div>
+        <span className={cx("perm", ok ? "ok" : "no")}>
+          <Icon name={ok ? "check" : "bellOff"} size={16} strokeWidth={2.6} />
+          {ok ? "허용됨" : "차단됨"}
+        </span>
+      </div>
+    );
+  }
+  return (
+    <div className="set-row">
+      <div className="set-b">
+        <div className="set-t">{p.trip}</div>
+        <div className="set-d">
+          {p.on ? (
+            <>
+              <span className="nw">오늘 할 일이 있는 날,</span> <span className="nw">하루 한 번</span>
+            </>
+          ) : (
+            "알림 꺼짐"
+          )}
+        </div>
+      </div>
+      <div className="set-c">
+        <TimeSelect value={p.hour} disabled={!p.on || p.locked} label={p.trip + " 알림 시각"} onChange={p.onHour} />
+        <Toggle checked={p.on} disabled={p.locked} label={p.trip + " 알림"} onChange={p.onToggle} />
+      </div>
+    </div>
+  );
+}

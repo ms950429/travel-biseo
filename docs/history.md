@@ -30,3 +30,8 @@
 | 2026-12-10 | 기능명세서.md | 5장 F-11 마지막 항목 | "지금 보는 탭에 여행이 없으면 편집을 숨긴다", "돌아오면 보던 탭을 그대로 보여준다"를 더함 | decisions.md D-020, D-021 |  |
 | 2026-12-10 | 개발설계서.md | 5장 라우트 표 S-11 행 | "(지난 여행 탭은 /trips?tab=ended)"를 더함 | decisions.md D-020 |  |
 | 2026-12-10 | wireframe/README.md | S-11 편집 메모 | 빈 탭에서 "편집"을 숨기고 "완료"는 남긴다는 줄을 더함 | decisions.md D-021 |  |
+| 2026-12-10 | 개발설계서.md | 1장 표 "매시 발송" 행과 아래 설명, 2장 그림·설명 | Edge Function을 Vercel 서버 API /api/cron/send-pushes로 바꿈 | decisions.md D-022 |  |
+| 2026-12-10 | 개발설계서.md | 6장 API 표 | POST /api/cron/send-pushes 행을 더함 | decisions.md D-022 |  |
+| 2026-12-10 | 개발설계서.md | 7장 "매시 발송 작업" 제목과 마지막 문단 | 발송 API·pg_net·Vault로 바꿈 | decisions.md D-022 |  |
+| 2026-12-10 | 개발설계서.md | 9장 환경 변수 표 FIREBASE_SERVICE_ACCOUNT, CRON_SECRET 행 | 두는 곳을 Vercel(서버 전용)과 Supabase Vault로 바꿈 | decisions.md D-022 |  |
+| 2026-12-10 | 개발설계서.md | 11장 | 10번 "매시 발송 코드를 두는 곳"을 더하고 아래 설명에 날짜를 더함 | decisions.md D-022 |  |

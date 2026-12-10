@@ -25,6 +25,15 @@ export default function Home() {
   const saving = useRef(new Set<string>());
   const viewSent = useRef(false);
 
+  // 웹 푸시를 눌러 들어오면(/home?push_id=…&trip_ids=…&combined=0|1) notification_open을 보내고 주소를 /home으로 정리한다
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    const pushId = q.get("push_id");
+    if (!pushId) return;
+    track("notification_open", { push_id: pushId, trip_ids: q.get("trip_ids") ?? "", combined: q.get("combined") === "1" });
+    router.replace("/home", { scroll: false });
+  }, [router]);
+
   useEffect(() => {
     api<HomeData>("/api/home").then(setData, (e) => console.error("[home]", e));
     promptState().then(setPrompt);

@@ -1,0 +1,25 @@
+/* S-10 알림 설정 (docs/wireframe/source/S10-alerts.dc.html 배치 그대로) */
+.screen {
+  min-height: 100dvh;
+  background: var(--surface);
+}
+.inner {
+  max-width: 480px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding: 8px 16px calc(20px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: var(--navy);
+}
+.title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+.note {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-3);
+}

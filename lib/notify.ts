@@ -42,6 +42,5 @@ export async function syncSubscription(): Promise<void> {
 
 /** 알림 시각 표시: 9 → "오전 9시", 13 → "오후 1시" */
 export function formatHour(h: number): string {
-  if (h < 12) return `오전 ${h}시`;
-  return `오후 ${h === 12 ? 12 : h - 12}시`;
+  return (h < 12 ? "오전 " : "오후 ") + (h % 12 === 0 ? 12 : h % 12) + "시"; // 디자인 시스템 hourLabel과 같다(0시 → 오전 12시)
 }

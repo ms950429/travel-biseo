@@ -168,3 +168,10 @@
 - 이유: 지울 여행이 없는데 "편집"을 누르면 할 수 있는 일이 없다.
 - 다른 선택지: 와이어프레임처럼 늘 "편집"을 보여주기.
 - 반영한 곳: 기능명세서 F-11, 와이어프레임 README S-11 편집 메모
+
+### D-022 매시 알림 발송 코드를 Edge Function 대신 Vercel 서버 API에 둔다
+- 날짜: 2026-12-10
+- 정한 것: 매시 발송 작업을 Supabase Edge Function `send-pushes`가 아니라 Vercel 서버 API `/api/cron/send-pushes`로 만든다. 정시 실행은 그대로 Supabase Cron(pg_cron)이 맡아 매시 0분에 pg_net으로 이 API를 부른다. 호출 헤더의 CRON_SECRET은 Supabase Vault에 두고 같은 값을 Vercel 환경 변수에 둔다. FIREBASE_SERVICE_ACCOUNT도 Vercel(서버 전용)에 둔다.
+- 이유: 1단계에서 휴대폰으로 확인한 발송 코드(lib/fcm.ts), 날짜 계산(lib/dates.ts), 항목 이름(data/items.json)을 그대로 쓸 수 있다. Edge Function이면 Deno용으로 한 벌 더 두고 고칠 때마다 대시보드나 CLI로 따로 배포해야 하며, 내 PC에서 미리 돌려 보기 어렵다. GitHub에 올리면 자동 배포되고, 비용은 늘지 않는다.
+- 다른 선택지: 설계대로 Supabase Edge Function.
+- 반영한 곳: 개발설계서 1·2·6·7·9장, 11장 10번, CLAUDE.md "만드는 방식", .env.example

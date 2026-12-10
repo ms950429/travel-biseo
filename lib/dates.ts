@@ -6,6 +6,16 @@ export type DateStr = string; // "2027-01-20"
 const DAY = 86_400_000;
 export const TIMINGS = [30, 14, 7, 3, 1] as const; // 권장 시점(D-n)
 
+/** 지금 한국 시각의 시(0~23). 매시 알림 발송 작업이 쓴다 */
+export function hourKst(now: Date = new Date()): number {
+  return Number(new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Seoul", hour: "numeric", hourCycle: "h23" }).format(now)) % 24;
+}
+
+/** 한국 날짜 d의 0시를 UTC ISO 문자열로 ("2027-01-15" → "2027-01-14T15:00:00.000Z") */
+export function kstMidnightIso(d: DateStr): string {
+  return new Date(`${d}T00:00:00+09:00`).toISOString();
+}
+
 /** 지금 한국 날짜 */
 export function todayKst(now: Date = new Date()): DateStr {
   return new Intl.DateTimeFormat("en-CA", {

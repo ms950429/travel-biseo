@@ -30,7 +30,7 @@ v1은 2026년 12월 18일 배포, 1차 UT는 12월 21일부터다.
 
 ## 만드는 방식
 
-- Next.js(App Router, TypeScript) + Vercel Hobby, Supabase Postgres + Cron + Edge Function `send-pushes`, Firebase Cloud Messaging(HTTP v1, 보내기만), GA4. 자세한 내용은 개발 설계서 1·2장.
+- Next.js(App Router, TypeScript) + Vercel Hobby, Supabase Postgres + Cron(매시 Vercel API `/api/cron/send-pushes`를 부름), Firebase Cloud Messaging(HTTP v1, 보내기만), GA4. 자세한 내용은 개발 설계서 1·2장.
 - 화면은 Supabase에 직접 붙지 않고 서버 API(Route Handler)만 부른다. API가 service role 키로 DB를 읽고 쓴다.
 - "오늘"과 모든 날짜·시각은 한국 시간(Asia/Seoul)이다. 날짜 계산은 서버와 화면이 같은 함수(`lib/dates.ts`)를 쓴다.
 - 컴포넌트는 `docs/design-system/components/bundle.js`의 React 컴포넌트를 TSX로 옮겨 쓴다. 이름, props, 클래스 이름, `bundle.css`를 그대로 유지한다. 새로 그리지 않는다.

@@ -18,7 +18,7 @@ export async function GET(req: NextRequest) {
   try {
     let q = db()
       .from("trips")
-      .select("trip_id, title, country, depart_date, return_date, items(checked, deleted_at)")
+      .select("trip_id, title, country, depart_date, return_date, alert_on, alert_hour, items(checked, deleted_at)")
       .eq("device_id", deviceId)
       .is("deleted_at", null);
     q = tab === "live" ? q.gte("depart_date", today).order("depart_date") : q.lt("depart_date", today).order("depart_date", { ascending: false });

@@ -66,6 +66,8 @@ export type TripListRow = {
   country: string;
   depart_date: DateStr;
   return_date: DateStr;
+  alert_on: boolean;
+  alert_hour: number;
   item_count: number;
   done_count: number;
 };
