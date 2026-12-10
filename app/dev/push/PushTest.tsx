@@ -48,7 +48,16 @@ export default function PushTest() {
         configured: isFirebaseConfigured(),
       };
       setEnv(e);
-      if (new URLSearchParams(location.search).get("from") === "push") add("알림을 눌러 이 화면이 열렸어요.");
+      if (new URLSearchParams(location.search).get("from") === "push") add("알림을 눌러 이 화면이 새로 열렸어요.");
+      // 화면이 꺼지고 켜진 때를 남긴다. 화면이 보이는 동안 온 알림은 휴대폰 알림으로 뜨지 않고 아래 "화면이 보일 때 받음"으로 찍힌다.
+      document.addEventListener("visibilitychange", () =>
+        add(document.visibilityState === "visible" ? "화면이 다시 보여요." : "화면이 가려졌어요(꺼짐·다른 화면)."),
+      );
+      // 알림을 눌러 이미 열려 있던 이 화면으로 돌아온 경우(Firebase 서비스 워커가 보내는 메시지)
+      navigator.serviceWorker?.addEventListener("message", (ev) => {
+        if (ev.data?.isFirebaseMessaging && ev.data?.messageType === "notification-clicked")
+          add("알림을 눌러 이 화면으로 왔어요.");
+      });
       // 이미 허용돼 있으면 열 때마다 토큰을 다시 받는다(개발 설계서 7장).
       if (supported && e.configured && e.permission === "granted") {
         try {
@@ -60,7 +69,9 @@ export default function PushTest() {
       }
       if (supported && e.configured) {
         onMessage(getMessagingInstance(), (p) =>
-          add(`화면이 열려 있을 때 받음: ${p.notification?.title} / ${p.notification?.body?.replace(/\n/g, " | ")}`),
+          add(
+            `화면이 보일 때 받음(휴대폰 알림은 안 뜸): ${p.notification?.title} / ${p.notification?.body?.replace(/\n/g, " | ")}`,
+          ),
         );
       }
     })();
@@ -86,7 +97,7 @@ export default function PushTest() {
   }
 
   async function send(variant: "single" | "combined", delaySec: number) {
-    add(delaySec ? `${delaySec}초 뒤에 보내요. 화면을 끄거나 홈으로 나가 주세요.` : "지금 보내요.");
+    add(delaySec ? "발송을 예약하는 중이에요." : "지금 보내요.");
     try {
       const res = await fetch("/api/dev/push-test", {
         method: "POST",
@@ -94,7 +105,8 @@ export default function PushTest() {
         body: JSON.stringify({ token, variant, delaySec }),
       });
       const json = await res.json();
-      add(json.ok ? "FCM 발송 성공" : `FCM 발송 실패: ${json.errorCode ?? ""} ${json.message ?? ""}`);
+      if (json.scheduled) add(`예약했어요. ${json.delaySec}초 뒤 서버가 보내요. 지금 화면을 끄거나 홈으로 나가 주세요.`);
+      else add(json.ok ? "FCM 발송 성공" : `FCM 발송 실패: ${json.errorCode ?? ""} ${json.message ?? ""}`);
     } catch (err) {
       add(`요청 실패: ${(err as Error).message}`);
     }

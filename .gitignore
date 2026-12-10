@@ -15,6 +15,7 @@ next-env.d.ts
 .env*.local
 /secrets/
 *service-account*.json
+*firebase-adminsdk*.json
 
 # scripts/copy-firebase-sw.mjs가 만드는 파일
 /public/firebase/

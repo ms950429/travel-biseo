@@ -1,6 +1,6 @@
 // 개발 순서 1단계 전용: 휴대폰에서 받은 FCM 토큰으로 바로 알림을 보내 본다.
 // ENABLE_PUSH_TEST=1일 때만 열린다. 1단계 확인이 끝나면 이 파일과 app/dev/push를 지운다.
-import { NextResponse, type NextRequest } from "next/server";
+import { after, NextResponse, type NextRequest } from "next/server";
 import { parseServiceAccount, sendWebPush } from "@/lib/fcm";
 
 export const runtime = "nodejs";
@@ -28,17 +28,32 @@ export async function POST(req: NextRequest) {
   };
   if (!token || !(variant in SAMPLES)) return NextResponse.json({ error: "bad request" }, { status: 400 });
 
-  // 화면을 끄거나 다른 화면으로 갈 시간을 준다(백그라운드 수신 확인용).
-  const wait = Math.min(Math.max(Number(delaySec) || 0, 0), 30);
-  if (wait) await new Promise((r) => setTimeout(r, wait * 1000));
-
-  try {
+  const send = async () => {
     const sa = parseServiceAccount(process.env.FIREBASE_SERVICE_ACCOUNT);
-    const result = await sendWebPush(sa, {
+    return sendWebPush(sa, {
       token,
       ...SAMPLES[variant],
       link: `${req.nextUrl.origin}/dev/push?from=push&variant=${variant}`,
     });
+  };
+
+  // 화면을 끄거나 다른 화면으로 갈 시간을 준다(백그라운드 수신 확인용).
+  // 화면을 끄면 휴대폰 브라우저가 기다리던 요청을 끊으므로, 응답은 바로 주고 발송은 서버가 뒤에서 한다.
+  const wait = Math.min(Math.max(Number(delaySec) || 0, 0), 30);
+  if (wait) {
+    after(async () => {
+      await new Promise((r) => setTimeout(r, wait * 1000));
+      try {
+        console.log("[push-test] delayed send", variant, JSON.stringify(await send()));
+      } catch (e) {
+        console.error("[push-test] delayed send error", (e as Error).message);
+      }
+    });
+    return NextResponse.json({ ok: true, scheduled: true, delaySec: wait });
+  }
+
+  try {
+    const result = await send();
     return NextResponse.json(result, { status: result.ok ? 200 : 502 });
   } catch (e) {
     return NextResponse.json({ ok: false, message: (e as Error).message }, { status: 500 });
