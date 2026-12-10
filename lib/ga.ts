@@ -8,7 +8,11 @@ export const GA_ID = process.env.NEXT_PUBLIC_GA_ID ?? "";
 type W = Window & { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void };
 let initialized = false;
 
-function gtag(...args: unknown[]) {
+/**
+ * dataLayer에 js·config(send_page_view: false, user_id)를 넣는다.
+ * gtag.js가 불리기 전에 해야 한다. config 없이 gtag.js가 먼저 불리면 기본 설정으로 page_view를 저절로 보내고 user_id도 빠진다.
+ */
+export function initGa() {
   if (!GA_ID) return;
   const w = window as W;
   if (!initialized) {
@@ -21,11 +25,18 @@ function gtag(...args: unknown[]) {
         // eslint-disable-next-line prefer-rest-params
         w.dataLayer!.push(arguments);
       };
+    const userId = getDeviceId();
     w.gtag("js", new Date());
-    w.gtag("config", GA_ID, { send_page_view: false, user_id: getDeviceId() });
+    w.gtag("set", { user_id: userId });
+    w.gtag("config", GA_ID, { send_page_view: false, user_id: userId });
     initialized = true;
   }
-  w.gtag!(...args);
+}
+
+function gtag(...args: unknown[]) {
+  if (!GA_ID) return;
+  initGa();
+  (window as W).gtag!(...args);
 }
 
 /** 주소 → 화면 번호 (개발 설계서 6장 "화면 주소"). "/"는 S-01을 실제로 보여줄 때 따로 보낸다. */
