@@ -115,3 +115,23 @@ export function departLabel(depart: DateStr, d: DateStr): string {
   const n = diffDays(d, depart);
   return n === 0 ? "출발 당일" : `출발 D-${n}`;
 }
+
+/** "1월 15일" (홈의 다음 할 일 날짜) */
+export function formatMonthDay(d: DateStr): string {
+  const [, m, day] = parts(d);
+  return `${m}월 ${day}일`;
+}
+
+/** 여행 기간: "1월 20일~23일" / "1월 30일~2월 2일" / 하루면 "1월 20일" (decisions.md D-017) */
+export function formatRange(depart: DateStr, ret: DateStr): string {
+  if (depart === ret) return formatMonthDay(depart);
+  const [y1, m1] = parts(depart);
+  const [y2, m2, d2] = parts(ret);
+  return `${formatMonthDay(depart)}~${y1 === y2 && m1 === m2 ? `${d2}일` : formatMonthDay(ret)}`;
+}
+
+/** 여행 카드 배지: "D-7" / 출발 당일 "D-Day" (진행 중인 여행에만 쓴다) */
+export function ddayBadge(depart: DateStr, today: DateStr): string {
+  const n = diffDays(today, depart);
+  return n === 0 ? "D-Day" : `D-${n}`;
+}

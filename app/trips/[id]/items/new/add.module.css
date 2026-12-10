@@ -1,0 +1,47 @@
+/* S-08 항목 추가 (docs/wireframe/source/S08-add.dc.html 배치 그대로) */
+.screen {
+  min-height: 100dvh;
+  background: var(--surface);
+}
+.inner {
+  max-width: 480px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding: 8px 16px calc(20px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  color: var(--navy);
+}
+.title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.tripName {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--text-3);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.when {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.info {
+  background: var(--surface-2);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+.grow {
+  flex-grow: 1;
+}

@@ -1,8 +1,9 @@
 "use client";
 
 // S-03 여행 만들기 (기능명세서 F-03, 4장 6·17번 / 와이어프레임 S03-create, S03-limit)
-import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { openPicker } from "@/lib/picker";
 import { Button, CountryChoice, Dialog, Input, Notice, OptionChips } from "@/components/ds";
 import { api, ApiError } from "@/lib/api";
 import { departError, departRange, formatMD, returnError, returnRange, todayKst } from "@/lib/dates";
@@ -12,15 +13,6 @@ import { useMarkHasTrips } from "../../DeviceProvider";
 import s from "./create.module.css";
 
 type CreateResult = { trip_id: string; item_count: number; days_to_departure: number; trip_days: number };
-
-/** 기기 기본 달력을 연다(decisions.md D-012). 지원하지 않는 브라우저는 칸을 누르면 저절로 열린다. */
-function openPicker(e: MouseEvent<HTMLInputElement>) {
-  try {
-    e.currentTarget.showPicker?.();
-  } catch {
-    // 이미 열려 있거나 지원하지 않으면 그대로 둔다
-  }
-}
 
 export default function CreateTrip() {
   const router = useRouter();

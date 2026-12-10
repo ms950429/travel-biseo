@@ -1,0 +1,67 @@
+/* S-06 전체 목록 (docs/wireframe/source/S06-list.dc.html, S06-edit.dc.html 배치 그대로) */
+.screen {
+  min-height: 100dvh;
+  background: var(--surface-2);
+}
+.inner {
+  max-width: 480px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding: 8px 16px calc(24px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: var(--navy);
+}
+.editing {
+  gap: 14px;
+  padding-bottom: calc(100px + env(safe-area-inset-bottom));
+}
+.title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  flex-grow: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.editHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 48px;
+}
+.editHead .title {
+  flex-grow: 0;
+}
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.sub {
+  font-size: 13px;
+  color: var(--text-3);
+}
+.tools {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.editBar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  background: var(--surface);
+  border-top: 1px solid var(--line-2);
+}
+.editBarInner {
+  max-width: 480px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding: 12px 16px calc(20px + env(safe-area-inset-bottom));
+}

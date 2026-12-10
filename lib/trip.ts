@@ -7,6 +7,7 @@ import { deadline, departError, isDateStr, recDate, returnError, type DateStr } 
 export const COUNTRIES = ["일본", "중국", "베트남", "미국", "인도네시아"] as const;
 export const COMPANIONS = ["혼자", "친구·연인", "아이 동반 가족", "부모님 동반 가족"] as const;
 export const STYLES = ["관광·맛집", "휴양", "쇼핑", "액티비티"] as const;
+export const CUSTOM_NAME_MAX = 30; // 직접 추가 항목 이름 최대 글자 수(개발 설계서 5장)
 
 export type Country = (typeof COUNTRIES)[number];
 export type Companion = (typeof COMPANIONS)[number];

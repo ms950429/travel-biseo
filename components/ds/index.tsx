@@ -441,3 +441,196 @@ export function Dialog(p: {
     </div>
   );
 }
+
+/* ---------- 칩 ---------- */
+export function Chip(p: { tone?: "teal" | "past" | "late"; children?: ReactNode }) {
+  return <span className={cx("chip", p.tone === "past" || p.tone === "late" ? "chip-warn" : "chip-teal")}>{p.children}</span>;
+}
+
+/* ---------- 세그먼트 ---------- */
+export function Segment<V extends string>(p: {
+  label?: string;
+  value: V;
+  options: readonly { value: V; label: string; count?: number }[];
+  onChange?: (value: V) => void;
+}) {
+  return (
+    <div className="seg" role="tablist" aria-label={p.label}>
+      {p.options.map((o) => {
+        const on = o.value === p.value;
+        return (
+          <button key={o.value} type="button" role="tab" aria-selected={on} className={on ? "on" : ""} onClick={() => p.onChange && p.onChange(o.value)}>
+            {o.label}
+            {o.count != null ? <span className="seg-n">{o.count}</span> : null}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+/* ---------- 날짜 묶음 ---------- */
+export function DateGroup(p: {
+  date: string;
+  dday?: string | null;
+  done: number;
+  total: number;
+  today?: boolean;
+  past?: boolean;
+  open?: boolean;
+  onToggle?: () => void;
+  children?: ReactNode;
+}) {
+  const open = p.open !== false;
+  return (
+    <div className="tg-wrap">
+      <button type="button" className={cx("tg", "tg-btn", p.past && "past")} aria-expanded={open} onClick={p.onToggle}>
+        <span className="tg-l">
+          <span className="tg-d">{p.date}</span>
+          {p.today ? <Badge tone="today">오늘</Badge> : null}
+          {p.dday ? <span className="tg-date">{"출발 " + p.dday}</span> : null}
+        </span>
+        <span className="tg-r">
+          <span className="tg-n">{p.done + "/" + p.total + " 완료"}</span>
+          <span className="tg-ch">
+            <Icon name={open ? "chevronUp" : "chevronDown"} size={18} strokeWidth={2.4} />
+          </span>
+        </span>
+      </button>
+      {open && p.children ? <div className="stack-8">{p.children}</div> : null}
+    </div>
+  );
+}
+
+/* ---------- 진행률 ---------- */
+export function Progress(p: { done: number; total: number }) {
+  const pct = p.total ? Math.round((p.done / p.total) * 100) : 0;
+  return (
+    <div>
+      <div className="bar" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
+        <i style={{ width: pct + "%" }} />
+      </div>
+      <div className="prog-txt">
+        <b>{pct + "%"}</b>
+        <span>{p.done + "/" + p.total + " 완료"}</span>
+      </div>
+    </div>
+  );
+}
+
+/* ---------- 여행 카드 ---------- */
+export function TripCard(p: {
+  title: string;
+  dates: string;
+  companion?: string;
+  dday: string;
+  done: number;
+  total: number;
+  today?: number;
+  past?: number;
+  late?: number;
+  next?: string | null;
+  onOpen?: () => void;
+  children?: ReactNode;
+}) {
+  const past = p.past || p.late;
+  return (
+    <div className="trip">
+      <div className="trip-top">
+        <div>
+          <div className="trip-name">{p.title}</div>
+          <div className="trip-sub">{p.dates + (p.companion ? " · " + p.companion : "")}</div>
+        </div>
+        <Badge tone="day">{p.dday}</Badge>
+      </div>
+      <Progress done={p.done} total={p.total} />
+      <div className="trip-foot">
+        <div className="chips">
+          {p.today ? <Chip>{"오늘 할 일 " + p.today + "개"}</Chip> : null}
+          {past ? <Chip tone="past">{"이전 할 일 " + past + "개"}</Chip> : null}
+        </div>
+        <button type="button" className="link-more" onClick={p.onOpen}>
+          전체 목록
+          <Icon name="chevronRight" size={16} strokeWidth={2.4} />
+        </button>
+      </div>
+      {p.children ? (
+        <div className="stack-8">{p.children}</div>
+      ) : p.next ? (
+        <div className="trip-empty">
+          오늘은 챙길 게 없어요.
+          <br />
+          {"다음 할 일은 " + p.next + "이에요."}
+        </div>
+      ) : (
+        <div className="trip-empty">준비할 것을 모두 챙겼어요.</div>
+      )}
+    </div>
+  );
+}
+
+/* ---------- 홈 헤더 ---------- */
+export function Header(p: { trips: number; today: number; past?: number; onTrips?: () => void; onSettings?: () => void }) {
+  return (
+    <div className="hdr">
+      <div className="hdr-top">
+        <Logo height={28} />
+        <div className="hdr-act">
+          <button type="button" className="icon-btn" aria-label="여행 리스트" onClick={p.onTrips}>
+            <Icon name="list" size={22} />
+          </button>
+          <button type="button" className="icon-btn" aria-label="알림 설정" onClick={p.onSettings}>
+            <Icon name="settings" size={22} />
+          </button>
+        </div>
+      </div>
+      <div className="hdr-sum">
+        <span className="nw">
+          진행 중인 여행 <b>{p.trips + "개"}</b>
+        </span>
+        {" · "}
+        <span className="nw">
+          오늘 할 일 <b>{p.today + "개"}</b>
+        </span>
+        {p.past ? " · " : null}
+        {p.past ? (
+          <span className="nw">
+            이전 할 일 <b>{p.past + "개"}</b>
+          </span>
+        ) : null}
+      </div>
+    </div>
+  );
+}
+
+/* ---------- 인앱 배너 ---------- */
+export function InAppBanner(p: { trip: string; count?: number; past?: number; onOpen?: () => void }) {
+  return (
+    <button type="button" className="banner" onClick={p.onOpen}>
+      <span className="ico">
+        <Icon name="bell" size={18} />
+      </span>
+      <span className="txt">
+        <b className="nw">{p.trip}</b>
+        {" · "}
+        {p.count ? <span className="nw">{"오늘 할 일 " + p.count + "개" + (p.past ? "," : "가 있어요.")}</span> : null}
+        {p.count && p.past ? " " : null}
+        {p.past ? <span className="nw">{"이전 할 일 " + p.past + "개가 있어요."}</span> : null}
+      </span>
+      <span className="banner-go">
+        <Icon name="chevronRight" size={16} strokeWidth={2.4} />
+      </span>
+    </button>
+  );
+}
+
+/* ---------- 빈 화면 ---------- */
+export function EmptyState(p: { title: string; text?: ReactNode; children?: ReactNode }) {
+  return (
+    <div className="empty">
+      <div className="empty-t">{p.title}</div>
+      {p.text ? <div className="empty-d">{p.text}</div> : null}
+      {p.children ? <div className="empty-a">{p.children}</div> : null}
+    </div>
+  );
+}

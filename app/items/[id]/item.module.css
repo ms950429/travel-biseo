@@ -1,0 +1,119 @@
+/* S-07 항목 상세 (docs/wireframe/source/S07-item.dc.html, S07-done.dc.html 배치 그대로) */
+.screen {
+  min-height: 100dvh;
+  background: var(--surface);
+}
+.inner {
+  max-width: 480px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding: 8px 16px calc(20px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  color: var(--navy);
+}
+.tripName {
+  font-size: 14px;
+  color: var(--text-3);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.tags {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.tags:empty {
+  display: none;
+}
+.name {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.3;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.dateBox {
+  background: var(--surface-2);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+.dateLab {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-3);
+}
+.dateVal {
+  font-size: 16px;
+  font-weight: 700;
+  margin-top: 4px;
+}
+.dateVal span {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-3);
+}
+.why {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.whyT {
+  font-size: 16px;
+  font-weight: 700;
+}
+.whyP {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-2);
+  word-break: keep-all;
+}
+.link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+  padding: 0 14px;
+  border: 1px solid var(--line-2);
+  border-radius: 14px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--teal);
+}
+.link:hover {
+  color: var(--teal-dark);
+}
+.host {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-3);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.grow {
+  flex-grow: 1;
+}
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.tags :global(.tag-custom) {
+  margin-left: 0;
+}
