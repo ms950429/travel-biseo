@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import "./bundle.css";
 import "./globals.css";
+import Analytics from "./Analytics";
+import DeviceProvider from "./DeviceProvider";
 
 export const metadata: Metadata = {
   title: "여행비서",
@@ -25,7 +27,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ko">
-      <body>{children}</body>
+      <body>
+        <Analytics />
+        <DeviceProvider>{children}</DeviceProvider>
+      </body>
     </html>
   );
 }
