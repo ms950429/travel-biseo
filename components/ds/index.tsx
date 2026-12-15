@@ -749,3 +749,27 @@ export function AlertSettingRow(
     </div>
   );
 }
+
+/* ---------- 홈 화면 추가 안내 (S-02, bundle.js HomeScreenGuide) ---------- */
+export function HomeScreenGuide(p: { onSkip?: () => void; onDone?: () => void }) {
+  return (
+    <div className="guide">
+      <div className="guide-t">홈 화면에 추가해 주세요</div>
+      <p className="help-t">아이폰은 홈 화면에 추가한 여행비서 아이콘으로 열어야 알림을 받을 수 있어요.</p>
+      <ol className="steps">
+        <li>
+          브라우저의 <b>공유</b> 버튼 <Icon name="share" size={14} />을 눌러요
+        </li>
+        <li>
+          <b>홈 화면에 추가</b>를 눌러요
+        </li>
+        <li>
+          홈 화면에 생긴 <b>여행비서 아이콘</b>으로 다시 열어요
+        </li>
+      </ol>
+      <Button variant="text" onClick={p.onSkip || p.onDone}>
+        알림 없이 웹에서 계속하기
+      </Button>
+    </div>
+  );
+}

@@ -35,3 +35,8 @@
 | 2026-12-10 | 개발설계서.md | 7장 "매시 발송 작업" 제목과 마지막 문단 | 발송 API·pg_net·Vault로 바꿈 | decisions.md D-022 |  |
 | 2026-12-10 | 개발설계서.md | 9장 환경 변수 표 FIREBASE_SERVICE_ACCOUNT, CRON_SECRET 행 | 두는 곳을 Vercel(서버 전용)과 Supabase Vault로 바꿈 | decisions.md D-022 |  |
 | 2026-12-10 | 개발설계서.md | 11장 | 10번 "매시 발송 코드를 두는 곳"을 더하고 아래 설명에 날짜를 더함 | decisions.md D-022 |  |
+| 2026-12-15 | 기능명세서.md | F-09 첫째·둘째 항목 | 발리 체크 자리(국가 칸 아래), 0개인 쪽을 쓰지 않는 규칙, 로/으로 규칙을 더함 | decisions.md D-023·D-024·D-025 |  |
+| 2026-12-15 | wireframe/README.md | S-09 메모 | 발리 체크 자리와 0개인 쪽을 쓰지 않는다는 줄을 더함 | decisions.md D-023·D-024 |  |
+| 2026-12-15 | 개발설계서.md | 4장 items 표 | removed_by_condition 행을 더함 | decisions.md D-026 |  |
+| 2026-12-15 | 개발설계서.md | 5장 "조건을 바꿀 때" | 더할 항목에서 사용자가 삭제한 항목을 빼고 새 행으로 더한다고 고침, 뺀 항목 표시를 더함 | decisions.md D-026 |  |
+| 2026-12-15 | 개발설계서.md | 11장 | 11번 "조건 변경으로 빠진 항목 표시"를 더하고 아래 설명에 날짜를 더함 | decisions.md D-026 |  |

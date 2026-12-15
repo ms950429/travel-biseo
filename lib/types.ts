@@ -4,6 +4,7 @@ import type { DateStr } from "./dates";
 export type TripInfo = {
   trip_id: string;
   title: string;
+  title_edited: boolean; // 제목을 직접 바꾼 적 있음(없으면 출발일을 따라 바뀐다)
   country: string;
   bali: boolean;
   depart_date: DateStr;
