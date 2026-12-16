@@ -134,6 +134,14 @@ export default function Home() {
             </Notice>
           ) : null}
 
+          {/* 알림 안내 카드는 첫 여행 카드 위에 둔다(decisions.md D-029) */}
+          {showPrompt ? (
+            <NotificationPrompt
+              state={prompt as "off" | "blocked" | "ios"}
+              onAction={prompt === "ios" ? () => router.push("/install?from=card") : turnOn}
+            />
+          ) : null}
+
           {trips.map((t) => {
             const c = byTrip.get(t.trip_id)!;
             return (
@@ -169,12 +177,6 @@ export default function Home() {
             );
           })}
 
-          {showPrompt ? (
-            <NotificationPrompt
-              state={prompt as "off" | "blocked" | "ios"}
-              onAction={prompt === "ios" ? () => router.push("/install?from=card") : turnOn}
-            />
-          ) : null}
         </div>
       </div>
     </main>

@@ -49,8 +49,6 @@ export async function fetchToken(): Promise<string> {
  * "알림 켜기"를 누른 클릭 안에서 부른다(기능명세서 4장 10번).
  * Notification.requestPermission()을 await 전에 먼저 불러야 아이폰에서도 요청이 뜬다.
  */
-export async function requestPermissionAndToken(): Promise<{ permission: NotificationPermission; token?: string }> {
-  const permission = await Notification.requestPermission();
-  if (permission !== "granted") return { permission };
-  return { permission, token: await fetchToken() };
+export function requestPermission(): Promise<NotificationPermission> {
+  return Notification.requestPermission();
 }
