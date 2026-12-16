@@ -15,7 +15,7 @@ v1은 2026년 12월 18일 배포, 1차 UT는 12월 21일부터다.
 | `docs/design-system/` | 색·글자·간격 토큰, 문구 규칙, React 컴포넌트(`components/bundle.js`, `bundle.css`)와 컴포넌트별 README, 글꼴·로고·캐릭터·홈 화면 아이콘 |
 | `docs/wireframe/` | 화면별 이미지(`screens/`), 전체 배치, 화면 원본(`source/*.dc.html`), 화면 메모(`README.md`) |
 | `docs/항목근거표/*.csv` | 준비 항목 44개와 적용 조건, 국가별 입국 요건, 시점 규칙. 항목 데이터의 원본 |
-| `docs/QA/*.csv` | QA 리스트(97개)와 화면별 테스트 케이스(227개), 테스트 기준과 예시 상황 |
+| `docs/QA/*.csv` | QA 리스트(97개)와 화면별 테스트 케이스(229개), 테스트 기준과 예시 상황 |
 | `docs/PRD.md` | 왜 만드는지, 대상 사용자, 핵심 KPI, 범위(In/Nice to Have/Out) |
 | `docs/decisions.md` | 개발 중 내린 결정의 회고용 기록(날짜, 이유, 다른 선택지). 아래 "결정과 문서 고치기" |
 | `docs/history.md` | 개발 중 `docs/`를 고친 이력. 개발이 끝나면 이걸 보고 claude.ai 원본을 고친다 |
