@@ -65,6 +65,8 @@ export async function sendWebPush(sa: ServiceAccount, msg: WebPushMessage): Prom
       message: {
         token: msg.token,
         webpush: {
+          // 휴대폰이 절전 중이어도 바로 보여 주도록 높은 중요도로 보낸다 (decisions.md D-027)
+          headers: { Urgency: "high" },
           notification: { title: msg.title, body: msg.body },
           fcm_options: { link: msg.link },
         },
