@@ -57,6 +57,8 @@ export function screenOf(pathname: string): string | null {
 }
 
 export function pageView(screen: string) {
+  // 그 화면에서 보내는 다른 이벤트(item_check 등)에도 페이지 제목이 화면 번호로 붙게 한다(기능명세서 6-1).
+  gtag("set", { page_title: screen });
   gtag("event", "page_view", {
     page_title: screen,
     page_location: location.href,
