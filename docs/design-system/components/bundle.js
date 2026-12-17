@@ -9,6 +9,11 @@
     return out.join(' ');
   }
 
+  // 두 문장 이상이면 문장 사이에서 줄을 바꾼다(글자는 그대로). ". " 뒤에서 나눈다
+  function Sentences(p) {
+    return h(Fragment, null, p.text.split(/(?<=\.) /).map(function (t, i) { return h('span', { key: i }, i ? h('br') : null, t); }));
+  }
+
   /* ---------- 아이콘 (2px 선, currentColor) ---------- */
   var ICONS = {
     bell: ['M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9', 'M13.7 21a2 2 0 01-3.4 0'],
@@ -103,7 +108,7 @@
     return h('div', { className: 'field' },
       p.label ? h('label', { className: 'lab', htmlFor: id }, p.label) : null,
       h('div', { className: cx('inp', state === 'focus' && 'focus', state === 'error' && 'err', state === 'disabled' && 'dis') },
-        h('input', { id: id, value: p.value, readOnly: !p.onChange, disabled: state === 'disabled', placeholder: p.placeholder, 'aria-invalid': state === 'error' ? 'true' : undefined, onChange: p.onChange && function (e) { p.onChange(e.target.value); } }),
+        h('input', { id: id, type: p.type, min: p.min, max: p.max, value: p.value == null ? '' : p.value, readOnly: !p.onChange, disabled: state === 'disabled', placeholder: p.placeholder, 'aria-invalid': state === 'error' ? 'true' : undefined, onChange: p.onChange && function (e) { p.onChange(e.target.value); }, onClick: p.onClick }),
         p.aux ? h('span', { className: 'aux' }, p.aux) : null,
         p.icon ? h(Icon, { name: p.icon, size: 18 }) : null),
       p.message ? h('div', { className: state === 'error' ? 'err-t' : 'help-t' }, p.message) : null);
@@ -121,6 +126,7 @@
             c, h('span', { className: 'mark' }, on ? h(CheckMark, { size: 14 }) : null));
         })),
       p.value === '인도네시아' ? h('label', { className: 'sub-check' },
+        h('input', { type: 'checkbox', className: 'sr', checked: !!p.bali, onChange: function (e) { p.onBaliChange && p.onBaliChange(e.target.checked); } }),
         h('span', { className: cx('cb', p.bali && 'on') }, p.bali ? h(CheckMark) : null), '발리에도 가요') : null);
   }
   function OptionChips(p) {
@@ -159,7 +165,7 @@
     if (status === 'past' && date) end.push(h('span', { key: 'd', className: 'due' }, date));
     return h('div', { className: cx('item', done && 'done', mode === 'select' && p.selected && 'sel', mode === 'readonly' && 'ro', mode === 'preview' && 'item-pv'), onClick: mode === 'preview' ? undefined : (mode === 'select' ? p.onSelect : p.onOpen) },
       box,
-      h('div', { className: 'item-body' }, h('div', { className: 'item-title' }, p.title, p.custom ? h('span', { className: 'tag-custom' }, '직접 추가') : null), p.why ? h('div', { className: 'why' }, p.why) : null),
+      h('div', { className: 'item-body' }, h('div', { className: 'item-title' }, p.title, p.custom ? h('span', { className: 'tag-custom' }, '직접 추가') : null), p.why ? h('div', { className: 'why' }, mode === 'preview' ? h(Sentences, { text: p.why }) : p.why) : null),
       h('div', { className: 'item-end' }, end));
   }
   function DateGroup(p) {
@@ -235,13 +241,25 @@
   function NotificationPrompt(p) {
     var state = p.state || 'off';
     if (state === 'blocked') {
+      // iphone: 홈 화면 아이콘으로 연 아이폰이면 아이폰 설정에서 켜는 순서를 보여준다
       return h('div', { className: 'prompt' },
         h('div', { className: 'prompt-h' }, h('span', { className: 'ico ico-danger' }, h(Icon, { name: 'bellOff', size: 18 })),
-          h('div', null, h('div', { className: 'prompt-t' }, '알림이 차단돼 있어요'), h('div', { className: 'prompt-d' }, '이 기기에서는 여행비서가 다시 물어볼 수 없어요. 브라우저에서 직접 켜 주세요.'))),
-        h('ol', { className: 'steps' },
-          h('li', null, '주소창 왼쪽 ', h('b', null, '사이트 정보'), '를 눌러요'),
-          h('li', null, h('b', null, '권한 → 알림'), '을 눌러요'),
-          h('li', null, h('b', null, '허용'), '으로 바꿔요')));
+          h('div', null, h('div', { className: 'prompt-t' }, '알림이 차단돼 있어요'), h('div', { className: 'prompt-d' }, '이 기기에서는 여행비서가 다시 물어볼 수 없어요.', h('br'), p.iphone ? '아이폰 설정에서 직접 켜 주세요.' : '브라우저에서 직접 켜 주세요.'))),
+        p.iphone
+          ? h('ol', { className: 'steps' },
+            h('li', null, '아이폰 ', h('b', null, '설정'), '을 열어요'),
+            h('li', null, h('b', null, '알림 → 여행비서'), '를 눌러요'),
+            h('li', null, h('b', null, '알림 허용'), '을 켜요'))
+          : h('ol', { className: 'steps' },
+            h('li', null, '주소창 왼쪽 ', h('b', null, '사이트 정보'), '를 눌러요'),
+            h('li', null, h('b', null, '권한 → 알림'), '을 눌러요'),
+            h('li', null, h('b', null, '허용'), '으로 바꿔요')));
+    }
+    if (state === 'unsupported') {
+      // 웹 푸시를 받을 수 없는 브라우저(카카오톡 등 앱 안 브라우저). 버튼은 없다
+      return h('div', { className: 'prompt' },
+        h('div', { className: 'prompt-h' }, h('span', { className: 'ico ico-danger' }, h(Icon, { name: 'bellOff', size: 18 })),
+          h('div', null, h('div', { className: 'prompt-t' }, '이 브라우저에서는 알림을 받을 수 없어요'), h('div', { className: 'prompt-d' }, 'Chrome으로 열어 주세요.'))));
     }
     if (state === 'ios') {
       return h('div', { className: 'prompt' },

@@ -385,3 +385,10 @@
 - 이유: S-06은 한 여행의 화면인데 group_toggle만 trip_id가 없었고, 같은 이름의 파라미터가 이벤트마다 뜻이 달랐다.
 - 다른 선택지: 문서만 지금 동작대로 고치기.
 - 반영한 곳: app/trips/[id]/TripList.tsx, 기능명세서 6-1, 테스트케이스 TC-S06-09
+
+### D-053 디자인 시스템 bundle.js를 서비스 컴포넌트와 같게 맞춘다
+- 날짜: 2026-12-18
+- 정한 것: 개발 중 서비스 컴포넌트(components/ds)에만 더했던 것을 디자인 시스템 bundle.js에도 넣는다. 알림 안내 카드의 아이폰 차단 안내(`iphone`, D-031)와 Chrome 안내(`unsupported`, D-032), 차단 설명 두 줄(D-034), 가장 먼저 할 일(`preview`)의 두 문장 "왜 지금" 줄바꿈(D-034), 날짜 칸의 `type`·`min`·`max`·`onClick`(D-012), 국가 선택의 `onBaliChange`(D-013)다. 알림 안내 카드와 체크리스트 항목 미리보기에 새 상태를 더하고, 와이어프레임 안의 디자인 시스템 사본도 같은 버전으로 바꾼다. 같이 고친 것: 발리 체크(S-03 국가 선택, S-09)의 숨긴 체크박스가 서비스에만 있던 `sr-only` 대신 디자인 시스템의 `sr` 클래스를 쓴다. 보이는 모습과 동작은 같다.
+- 이유: 배포 전에 문서 정리를 끝내기로 했다. bundle.js에 없으면 디자인 시스템 미리보기와 와이어프레임에서 이 상태들을 볼 수 없고, 디자인 시스템과 서비스가 다르게 남는다.
+- 다른 선택지: bundle.js는 그대로 두고 README에 "미리보기에는 없다"고만 적기(빠르지만 문서끼리 다르게 남는다). 1월 15일 최종 제출 전에 맞추기.
+- 반영한 곳: 디자인 시스템 bundle.js·Input README·NotificationPrompt와 ChecklistItem 미리보기, 와이어프레임 안의 디자인 시스템 사본과 canvas.json 기록, components/ds CountryChoice, app/trips/[id]/edit/EditTrip.tsx, app/globals.css

@@ -178,7 +178,7 @@ export default function EditTrip({ tripId }: { tripId: string }) {
               <Input label="국가" value={orig.country} aux="바꿀 수 없어요" state="disabled" />
               {orig.country === "인도네시아" ? (
                 <label className="sub-check">
-                  <input type="checkbox" className="sr-only" checked={bali} onChange={(e) => setBali(e.target.checked)} />
+                  <input type="checkbox" className="sr" checked={bali} onChange={(e) => setBali(e.target.checked)} />
                   <span className={bali ? "cb on" : "cb"}>{bali ? <CheckMark /> : null}</span>발리에도 가요
                 </label>
               ) : null}

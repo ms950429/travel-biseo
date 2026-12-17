@@ -243,7 +243,7 @@ export function CountryChoice(p: {
         <label className="sub-check">
           <input
             type="checkbox"
-            className="sr-only"
+            className="sr"
             checked={!!p.bali}
             onChange={(e) => p.onBaliChange && p.onBaliChange(e.target.checked)}
           />
