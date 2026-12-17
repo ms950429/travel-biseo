@@ -100,7 +100,7 @@ export default function TripList({ tripId }: { tripId: string }) {
   function toggleGroup(g: Group) {
     const next = !isOpen(g);
     setOpen((o) => ({ ...o, [g.date]: next }));
-    track("group_toggle", { group_date: g.date, days_to_departure: diffDays(g.date, trip.depart_date), open: next });
+    track("group_toggle", { trip_id: tripId, group_date: g.date, days_to_departure: diffDays(g.date, trip.depart_date), open: next });
   }
 
   async function toggleCheck(item: ItemRow) {
@@ -166,8 +166,10 @@ export default function TripList({ tripId }: { tripId: string }) {
   }
 
   const shownGroups = groups.filter((g) => g.items.some(visible));
-  let empty: { title: string; text: string } | null = null;
-  if (items.length === 0) empty = { title: "목록이 비어 있어요.", text: "\"항목 추가\"로 챙길 것을 넣어 주세요." };
+  let empty: { title: string; text?: string } | null = null;
+  // 지난 여행에는 "항목 추가"가 없어서 첫 줄만 보여준다(4장 21번, decisions.md D-050)
+  if (items.length === 0)
+    empty = ended ? { title: "목록이 비어 있어요." } : { title: "목록이 비어 있어요.", text: "\"항목 추가\"로 챙길 것을 넣어 주세요." };
   else if (shownGroups.length === 0) empty = { title: "남은 항목이 없어요.", text: "준비할 것을 모두 챙겼어요." };
 
   return (

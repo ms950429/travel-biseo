@@ -1,5 +1,5 @@
 // FCM HTTP v1 발송 (개발 설계서 7장).
-// Web Crypto만 써서 Node(Next.js Route Handler)와 Deno(Supabase Edge Function)에서 같은 코드가 돈다.
+// Web Crypto만 쓴다. 매시 발송 API(Next.js Route Handler)에서 돈다(decisions.md D-022, Edge Function은 쓰지 않는다).
 
 export type ServiceAccount = { project_id: string; client_email: string; private_key: string };
 

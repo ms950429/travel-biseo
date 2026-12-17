@@ -6,6 +6,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button, Input, Notice, OptionChips } from "@/components/ds";
+import { LoadFailed } from "@/components/screen/LoadFailed";
 import { BackButton, TopBar } from "@/components/screen/TopBar";
 import { api, ApiError } from "@/lib/api";
 import { goBack } from "@/lib/back";
@@ -30,6 +31,7 @@ export default function AddItem({ tripId }: { tripId: string }) {
   const [quick, setQuick] = useState<QuickPick | null>(null);
   const [saving, setSaving] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [loadFailed, setLoadFailed] = useState(false);
   const lock = useRef(false);
 
   useEffect(() => {
@@ -40,12 +42,29 @@ export default function AddItem({ tripId }: { tripId: string }) {
       },
       (e) => {
         if (e instanceof ApiError && e.status === 404) router.replace("/home");
-        else console.error("[add]", e);
+        else {
+          console.error("[add]", e);
+          setLoadFailed(true);
+        }
       },
     );
   }, [tripId, router]);
 
-  if (!trip) return <main className={s.screen} />;
+  // 불러오지 못하면 맨 위에 안내를 둔다(4장 17번, decisions.md D-047)
+  if (!trip)
+    return (
+      <main className={s.screen}>
+        {loadFailed ? (
+          <div className={s.inner}>
+            <TopBar>
+              <BackButton kind="close" onClick={() => goBack(router, `/trips/${tripId}`)} />
+              <h1 className={s.title}>항목 추가</h1>
+            </TopBar>
+            <LoadFailed />
+          </div>
+        ) : null}
+      </main>
+    );
   const today = todayKst();
   const depart = trip.depart_date;
   const inRange = (d: string) => d >= today && d <= depart;
