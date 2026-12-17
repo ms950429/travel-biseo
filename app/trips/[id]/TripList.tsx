@@ -14,6 +14,7 @@ import { addDays, diffDays, formatKoreanDate, formatMD, formatRange } from "@/li
 import { track } from "@/lib/ga";
 import { initialListState, saveListState, type ListView } from "@/lib/list-state";
 import type { ItemRow, TripDetail } from "@/lib/types";
+import { LoadFailed } from "@/components/screen/LoadFailed";
 import s from "./list.module.css";
 
 const VIEWS = [
@@ -26,6 +27,7 @@ type Group = { date: string; items: ItemRow[] };
 export default function TripList({ tripId }: { tripId: string }) {
   const router = useRouter();
   const [data, setData] = useState<TripDetail | null>(null);
+  const [loadFailed, setLoadFailed] = useState(false);
   const [initial] = useState(() => initialListState(tripId));
   const [view, setView] = useState<ListView>(initial.view);
   const [open, setOpen] = useState<Record<string, boolean>>(initial.open);
@@ -40,7 +42,10 @@ export default function TripList({ tripId }: { tripId: string }) {
   useEffect(() => {
     api<TripDetail>(`/api/trips/${tripId}`).then(setData, (e) => {
       if (e instanceof ApiError && e.status === 404) router.replace("/home");
-      else console.error("[list]", e);
+      else {
+        console.error("[list]", e);
+        setLoadFailed(true);
+      }
     });
   }, [tripId, router]);
 
@@ -48,7 +53,16 @@ export default function TripList({ tripId }: { tripId: string }) {
     saveListState(tripId, view, open);
   }, [tripId, view, open]);
 
-  if (!data) return <main className={s.screen} />;
+  if (!data)
+    return (
+      <main className={s.screen}>
+        {loadFailed ? (
+          <div className={s.inner}>
+            <LoadFailed />
+          </div>
+        ) : null}
+      </main>
+    );
   const { trip, items, today } = data;
   const ended = trip.ended;
 

@@ -3,8 +3,22 @@ import { api } from "./api";
 import { getPlatform, isStandalone } from "./device";
 import { fetchToken, isFirebaseConfigured, pushSupported, requestPermission } from "./push";
 
-/** 알림 안내 카드 상태. granted면 카드를 두지 않는다. unsupported는 지원 환경(4장 22번) 밖이라 카드를 두지 않는다. */
+/**
+ * 알림 안내 카드 상태. granted면 카드를 두지 않는다.
+ * unsupported는 웹 푸시를 받을 수 없는 브라우저(카카오톡 등 앱 안 브라우저)로, Chrome으로 열라는 카드를 둔다(decisions.md D-032).
+ */
 export type PromptState = "off" | "blocked" | "ios" | "granted" | "unsupported";
+export type CardState = Exclude<PromptState, "granted">;
+
+/** 안내 카드를 둘 상태면 그 상태를, 아니면 null */
+export function cardState(s: PromptState | null): CardState | null {
+  return s && s !== "granted" ? s : null;
+}
+
+/** 차단 안내를 아이폰 설정 순서로 보여줄지(홈 화면 아이콘으로 연 아이폰, decisions.md D-031) */
+export function isIphone(): boolean {
+  return getPlatform() === "ios";
+}
 
 export async function promptState(): Promise<PromptState> {
   if (getPlatform() === "ios" && !isStandalone()) return "ios";

@@ -7,6 +7,7 @@ import { openPicker } from "@/lib/picker";
 import { Button, CountryChoice, Dialog, Input, Notice, OptionChips } from "@/components/ds";
 import { api, ApiError } from "@/lib/api";
 import { departError, departRange, formatMD, returnError, returnRange, todayKst } from "@/lib/dates";
+import { roEuro } from "@/lib/josa";
 import { track } from "@/lib/ga";
 import { COMPANIONS, STYLES, type Companion, type Country, type Style } from "@/lib/trip";
 import { useMarkHasTrips } from "../../DeviceProvider";
@@ -166,7 +167,10 @@ export default function CreateTrip() {
 
         {country && depart && (
           <div className={s.preview}>
-            여행 제목은 <b>{`${country} ${formatMD(depart)}`}</b>로 만들어져요. 나중에 바꿀 수 있어요.
+            여행 제목은 <b>{`${country} ${formatMD(depart)}`}</b>
+            {roEuro(formatMD(depart))} 만들어져요.
+            <br />
+            나중에 바꿀 수 있어요.
           </div>
         )}
 

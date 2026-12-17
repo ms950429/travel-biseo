@@ -5,6 +5,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button, CheckMark, Input, Notice, OptionChips } from "@/components/ds";
+import { LoadFailed } from "@/components/screen/LoadFailed";
 import { BackButton, TopBar } from "@/components/screen/TopBar";
 import { api, ApiError } from "@/lib/api";
 import { goBack } from "@/lib/back";
@@ -54,6 +55,7 @@ export default function EditTrip({ tripId }: { tripId: string }) {
   const [preview, setPreview] = useState<EditPreview | null>(null);
   const [saving, setSaving] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [loadFailed, setLoadFailed] = useState(false);
   const submitting = useRef(false);
   const previewSeq = useRef(0);
 
@@ -73,7 +75,7 @@ export default function EditTrip({ tripId }: { tripId: string }) {
         if (e instanceof ApiError && e.status === 404) router.replace("/home");
         else {
           console.error("[edit]", e);
-          setFailed(true);
+          setLoadFailed(true);
         }
       },
     );
@@ -158,6 +160,7 @@ export default function EditTrip({ tripId }: { tripId: string }) {
         </TopBar>
 
         {failed ? <Notice tone="error" /> : null}
+        {loadFailed ? <LoadFailed /> : null}
 
         {orig ? (
           <>

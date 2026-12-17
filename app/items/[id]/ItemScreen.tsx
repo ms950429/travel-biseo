@@ -4,7 +4,7 @@
 // "완료로 표시"는 화면 이동 없이 완료로 바꾸고, 삭제하면 들어온 화면(S-05 또는 S-06)으로 돌아간다.
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
-import { Badge, Button, Dialog, Notice } from "@/components/ds";
+import { Badge, Button, Dialog, Notice, Sentences } from "@/components/ds";
 import { BackButton, TopBar } from "@/components/screen/TopBar";
 import { api, ApiError } from "@/lib/api";
 import { goBack } from "@/lib/back";
@@ -13,6 +13,7 @@ import { departLabel, formatKoreanDate } from "@/lib/dates";
 import { track } from "@/lib/ga";
 import { eulReul } from "@/lib/josa";
 import type { ItemDetail } from "@/lib/types";
+import { LoadFailed } from "@/components/screen/LoadFailed";
 import s from "./item.module.css";
 
 function hostOf(url: string): string {
@@ -26,6 +27,7 @@ function hostOf(url: string): string {
 export default function ItemScreen({ itemId, from }: { itemId: string; from: "home" | "list" }) {
   const router = useRouter();
   const [data, setData] = useState<ItemDetail | null>(null);
+  const [loadFailed, setLoadFailed] = useState(false);
   const [failed, setFailed] = useState(false);
   const [confirming, setConfirming] = useState(false);
   const busy = useRef(false);
@@ -38,12 +40,24 @@ export default function ItemScreen({ itemId, from }: { itemId: string; from: "ho
       },
       (e) => {
         if (e instanceof ApiError && e.status === 404) router.replace("/home");
-        else console.error("[item]", e);
+        else {
+          console.error("[item]", e);
+          setLoadFailed(true);
+        }
       },
     );
   }, [itemId, from, router]);
 
-  if (!data) return <main className={s.screen} />;
+  if (!data)
+    return (
+      <main className={s.screen}>
+        {loadFailed ? (
+          <div className={s.inner}>
+            <LoadFailed />
+          </div>
+        ) : null}
+      </main>
+    );
   const { trip, item, today } = data;
   const fallback = from === "list" ? `/trips/${trip.trip_id}` : "/home";
 
@@ -123,7 +137,7 @@ export default function ItemScreen({ itemId, from }: { itemId: string; from: "ho
         {!item.custom && item.why ? (
           <div className={s.why}>
             <div className={s.whyT}>왜 지금 챙겨야 하나요</div>
-            <p className={s.whyP}>{item.why}</p>
+            <p className={s.whyP}><Sentences text={item.why} /></p>
           </div>
         ) : null}
 

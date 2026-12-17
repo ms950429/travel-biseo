@@ -5,6 +5,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button, Dialog, EmptyState, Notice, Segment, TripRow } from "@/components/ds";
+import { LoadFailed } from "@/components/screen/LoadFailed";
 import { BackButton, TopBar } from "@/components/screen/TopBar";
 import { api } from "@/lib/api";
 import { goBack } from "@/lib/back";
@@ -24,6 +25,7 @@ export default function TripsScreen({ initialTab }: { initialTab: Tab }) {
   const [editing, setEditing] = useState(false);
   const [target, setTarget] = useState<TripListRow | null>(null); // 삭제 확인 중인 여행
   const [failed, setFailed] = useState(false);
+  const [loadFailed, setLoadFailed] = useState(false);
   const deleting = useRef(false);
 
   useEffect(() => {
@@ -31,7 +33,7 @@ export default function TripsScreen({ initialTab }: { initialTab: Tab }) {
       ([live, ended]) => setLists({ today: live.today, live: live.trips, ended: ended.trips }),
       (e) => {
         console.error("[trips]", e);
-        setFailed(true);
+        setLoadFailed(true);
       },
     );
   }, []);
@@ -91,6 +93,7 @@ export default function TripsScreen({ initialTab }: { initialTab: Tab }) {
         </TopBar>
 
         {failed ? <Notice tone="error" /> : null}
+        {loadFailed ? <LoadFailed /> : null}
 
         {lists ? (
           <>

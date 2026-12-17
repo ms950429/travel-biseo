@@ -9,7 +9,8 @@ import { BackButton, TopBar } from "@/components/screen/TopBar";
 import { api } from "@/lib/api";
 import { goBack } from "@/lib/back";
 import { track } from "@/lib/ga";
-import { enableNotifications, promptState, type PromptState } from "@/lib/notify";
+import { cardState, enableNotifications, isIphone, promptState, type PromptState } from "@/lib/notify";
+import { LoadFailed } from "@/components/screen/LoadFailed";
 import type { TripListData, TripListRow } from "@/lib/types";
 import s from "./alerts.module.css";
 
@@ -21,6 +22,7 @@ export default function AlertSettings() {
   const [alerts, setAlerts] = useState<Record<string, Alert>>({});
   const [prompt, setPrompt] = useState<PromptState | null>(null);
   const [failed, setFailed] = useState(false);
+  const [loadFailed, setLoadFailed] = useState(false);
   const saved = useRef<Record<string, Alert>>({}); // 서버에 저장된 값(실패하면 여기로 되돌린다)
   const viewSent = useRef(false);
 
@@ -34,13 +36,13 @@ export default function AlertSettings() {
       },
       (e) => {
         console.error("[alerts]", e);
-        setFailed(true);
+        setLoadFailed(true);
       },
     );
     promptState().then(setPrompt);
   }, []);
 
-  const card = prompt === "off" || prompt === "blocked" || prompt === "ios" ? prompt : null;
+  const card = cardState(prompt);
   useEffect(() => {
     if (card && !viewSent.current) {
       viewSent.current = true;
@@ -86,10 +88,17 @@ export default function AlertSettings() {
         </TopBar>
 
         {failed ? <Notice tone="error" /> : null}
+        {loadFailed ? <LoadFailed /> : null}
 
         {trips && prompt ? (
           <>
-            {card ? <NotificationPrompt state={card} onAction={card === "ios" ? () => router.push("/install?from=card") : turnOn} /> : null}
+            {card ? (
+              <NotificationPrompt
+                state={card}
+                iphone={isIphone()}
+                onAction={card === "ios" ? () => router.push("/install?from=card") : turnOn}
+              />
+            ) : null}
             <div>
               {prompt === "granted" || prompt === "blocked" ? (
                 <AlertSettingRow kind="permission" permission={prompt === "granted" ? "granted" : "denied"} />

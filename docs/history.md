@@ -88,3 +88,24 @@
 | 2026-12-16 | QA/QA리스트.csv | QA-048 결과·메모, QA-039 메모 | 48은 보류 → 통과(창이 열려 있을 때도 휴대폰에서 확인). 39 메모에 오후 5시 알림을 화면이 꺼진 동안 받아 5시 10분 넘어 처음 봤다고 더함(보류 그대로) | 12/16 오후 5시 휴대폰 확인 |  |
 | 2026-12-16 | QA/테스트케이스.csv | TC-N01-12 결과·메모 | 보류 → 통과(화면을 띄워 둔 채 오후 8시 알림이 뜸) | 12/16 오후 8시 휴대폰 확인 |  |
 | 2026-12-16 | QA/QA리스트.csv | QA-039 메모 | 화면을 보고 있을 때 알림은 확인했고 12/17 오전 10시 정시 도착만 남았다고 고침(보류 그대로) | 12/16 오후 8시 휴대폰 확인 |  |
+| 2026-12-17 | 기능명세서.md | 4장 10번 | 차단 안내에 "홈 화면에 추가한 아이콘으로 연 아이폰은 아이폰 설정에서 켜는 순서"를 더함 | decisions.md D-031 |  |
+| 2026-12-17 | 기능명세서.md | 4장 17번 | 불러오기 실패 문구 "불러오지 못했어요. 잠시 뒤 다시 열어 주세요."를 더함 | decisions.md D-037 |  |
+| 2026-12-17 | 기능명세서.md | 4장 22번 | 웹 푸시를 받을 수 없는 브라우저(앱 안 브라우저)에서는 Chrome으로 열라고 안내한다고 더함 | decisions.md D-032 |  |
+| 2026-12-17 | 기능명세서.md | F-03 제목 미리보기 | 미리보기 문장 두 줄과 "로/으로"를 읽는 소리에 맞춘다는 것을 더함 | decisions.md D-033·D-034 |  |
+| 2026-12-17 | 기능명세서.md | F-04 S-04 가장 먼저 할 일 | 날짜가 오늘이면 "오늘 할 일" 배지를 붙인다고 더함 | decisions.md D-036 |  |
+| 2026-12-17 | 기능명세서.md | F-06 알림 안내 카드, F-07 상태·S-10 | 상태를 네 가지 → 다섯 가지(웹 푸시를 받을 수 없는 브라우저)로, 차단 상태에 아이폰 순서를 더하고, S-10 안내 카드에 Chrome으로 열기 안내를 더함 | decisions.md D-031·D-032 |  |
+| 2026-12-17 | 기능명세서.md | 6-1 notification_prompt_view | state 값에 unsupported를 더함 | decisions.md D-032 |  |
+| 2026-12-17 | 기능명세서.md | 6-3 추천 항목 유지율(P1) | S-09에서 조건이 바뀌어 빠진 항목은 분모와 분자에서 뺀다고 더함 | decisions.md D-038 |  |
+| 2026-12-17 | 개발설계서.md | 8장 GA4 homescreen_guide browser | "CriOS → chrome, FxiOS → firefox, EdgiOS → edge, 그 밖은 safari" → "CriOS → chrome, FxiOS·EdgiOS → other, Safari 표시가 있으면 safari, 없으면 other" | 코드에 맞춤(decisions.md D-035) |  |
+| 2026-12-17 | 개발설계서.md | 11장 15·16번, 표 아래 설명 | 15번(homescreen_guide browser 값), 16번(웹 푸시를 받을 수 없는 브라우저)을 더하고 설명에 "15·16번은 12월 17일"을 더함 | decisions.md D-035·D-032 |  |
+| 2026-12-17 | PRD.md | 참고 지표 표 "여행당 방문 일수" | 기기(user_id)마다 세고 두 여행 기간은 합쳐 한 번만 센다고 더함 | 재는 방법이 없었음(decisions.md D-039) |  |
+| 2026-12-17 | design-system/README.md | 문구 규칙, 저장 실패 줄, S-04 화면 줄 | "왜 지금" 두 문장 줄 바꿈, 불러오기 실패 문구, S-04 "오늘 할 일" 배지를 더함 | decisions.md D-034·D-037·D-036 |  |
+| 2026-12-17 | design-system/components/ChecklistItem/README.md | preview 줄 | 두 문장 줄 바꿈과 "오늘 할 일" 배지를 더함 | decisions.md D-034·D-036 |  |
+| 2026-12-17 | design-system/components/CountryChoice/README.md | 끝 | S-09 발리 체크는 이 컴포넌트와 같은 클래스로 그린다고 더함 | decisions.md D-041 |  |
+| 2026-12-17 | design-system/components/DateGroup/README.md | 지난 날짜 줄 | 제목 색을 text-3으로 적음 | decisions.md D-040 |  |
+| 2026-12-17 | design-system/components/bundle.css | .tg.past .tg-d, .tg.past .tg-date | color: muted → text-3 | 대비 4.4:1 → 6.6:1(decisions.md D-040) |  |
+| 2026-12-17 | design-system/components/Notice/README.md | error 줄 | 불러오기 실패 문구를 더함 | decisions.md D-037 |  |
+| 2026-12-17 | design-system/components/NotificationPrompt/README.md | props, blocked 줄, unsupported 줄(추가) | iphone prop과 unsupported 상태, 차단 설명 두 줄과 아이폰 3단계를 적음. bundle.js는 고치지 않음 | decisions.md D-031·D-032·D-034 |  |
+| 2026-12-17 | wireframe/README.md | S-03 메모, S-04 메모 | S-03 미리보기 두 줄·로/으로(이미지는 옛 문구), S-04 "왜 지금" 줄 바꿈과 "오늘 할 일" 배지를 더함 | decisions.md D-033·D-034·D-036 |  |
+| 2026-12-17 | QA/테스트케이스.csv | TC-S03-06·TC-S04-12 기대 결과·메모, TC-S03-29·TC-S04-18·TC-S04-19·TC-S05-34·TC-S05-35·TC-S05-36·TC-S06-26·TC-S07-21·TC-S10-16(추가) | 바뀐 문구로 기대 결과를 고치고 9줄을 더함(TC-S05-35만 보류) | 12/17 결정 D-031~D-040 확인 |  |
+| 2026-12-17 | QA/QA리스트.csv | QA-099·QA-100·QA-101(추가) | 앱 안 브라우저 안내(보류), 불러오기 실패(통과), 아이폰 차단 안내(보류)를 더함 | 12/17 결정 D-031·D-032·D-037 확인 |  |

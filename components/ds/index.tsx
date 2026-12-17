@@ -4,6 +4,21 @@
 import type { ButtonHTMLAttributes, MouseEvent, ReactNode } from "react";
 import { ICONS, LOGO_MINT, LOGO_NAVY } from "./paths";
 
+/** 두 문장 이상이면 문장 사이에서 줄을 바꾼다(글자는 그대로, decisions.md D-034). ". " 뒤에서 나눈다 */
+export function Sentences({ text }: { text: string }) {
+  const parts = text.split(/(?<=\.) /);
+  return (
+    <>
+      {parts.map((t, i) => (
+        <span key={i}>
+          {i ? <br /> : null}
+          {t}
+        </span>
+      ))}
+    </>
+  );
+}
+
 export function cx(...args: (string | false | null | undefined)[]): string {
   return args.filter(Boolean).join(" ");
 }
@@ -333,7 +348,7 @@ export function ChecklistItem(p: {
           {p.title}
           {p.custom ? <span className="tag-custom">직접 추가</span> : null}
         </div>
-        {p.why ? <div className="why">{p.why}</div> : null}
+        {p.why ? <div className="why">{mode === "preview" ? <Sentences text={p.why} /> : p.why}</div> : null}
       </div>
       <div className="item-end">{end}</div>
     </div>
@@ -341,7 +356,13 @@ export function ChecklistItem(p: {
 }
 
 /* ---------- 알림 켜기 안내 카드 ---------- */
-export function NotificationPrompt(p: { state?: "off" | "blocked" | "ios"; time?: string; onAction?: () => void }) {
+export function NotificationPrompt(p: {
+  state?: "off" | "blocked" | "ios" | "unsupported";
+  time?: string;
+  /** blocked일 때만 쓴다. 홈 화면 아이콘으로 연 아이폰이면 아이폰 설정에서 켜는 순서를 보여준다(decisions.md D-031) */
+  iphone?: boolean;
+  onAction?: () => void;
+}) {
   const state = p.state || "off";
   if (state === "blocked") {
     return (
@@ -352,20 +373,54 @@ export function NotificationPrompt(p: { state?: "off" | "blocked" | "ios"; time?
           </span>
           <div>
             <div className="prompt-t">알림이 차단돼 있어요</div>
-            <div className="prompt-d">이 기기에서는 여행비서가 다시 물어볼 수 없어요. 브라우저에서 직접 켜 주세요.</div>
+            <div className="prompt-d">
+              이 기기에서는 여행비서가 다시 물어볼 수 없어요.
+              <br />
+              {p.iphone ? "아이폰 설정에서 직접 켜 주세요." : "브라우저에서 직접 켜 주세요."}
+            </div>
           </div>
         </div>
-        <ol className="steps">
-          <li>
-            주소창 왼쪽 <b>사이트 정보</b>를 눌러요
-          </li>
-          <li>
-            <b>권한 → 알림</b>을 눌러요
-          </li>
-          <li>
-            <b>허용</b>으로 바꿔요
-          </li>
-        </ol>
+        {p.iphone ? (
+          <ol className="steps">
+            <li>
+              아이폰 <b>설정</b>을 열어요
+            </li>
+            <li>
+              <b>알림 → 여행비서</b>를 눌러요
+            </li>
+            <li>
+              <b>알림 허용</b>을 켜요
+            </li>
+          </ol>
+        ) : (
+          <ol className="steps">
+            <li>
+              주소창 왼쪽 <b>사이트 정보</b>를 눌러요
+            </li>
+            <li>
+              <b>권한 → 알림</b>을 눌러요
+            </li>
+            <li>
+              <b>허용</b>으로 바꿔요
+            </li>
+          </ol>
+        )}
+      </div>
+    );
+  }
+  if (state === "unsupported") {
+    // 웹 푸시를 받을 수 없는 브라우저(카카오톡 등 앱 안 브라우저). 버튼은 없다(decisions.md D-032)
+    return (
+      <div className="prompt">
+        <div className="prompt-h">
+          <span className="ico ico-danger">
+            <Icon name="bellOff" size={18} />
+          </span>
+          <div>
+            <div className="prompt-t">이 브라우저에서는 알림을 받을 수 없어요</div>
+            <div className="prompt-d">Chrome으로 열어 주세요.</div>
+          </div>
+        </div>
       </div>
     );
   }

@@ -8,8 +8,9 @@ import { Button, Character, ChecklistItem, NotificationPrompt } from "@/componen
 import { api, ApiError } from "@/lib/api";
 import { departLabel, formatKoreanDate, formatMD } from "@/lib/dates";
 import { track } from "@/lib/ga";
-import { enableNotifications, formatHour, promptState, type PromptState } from "@/lib/notify";
+import { cardState, enableNotifications, formatHour, isIphone, promptState, type PromptState } from "@/lib/notify";
 import type { TripDetail } from "@/lib/types";
+import { LoadFailed } from "@/components/screen/LoadFailed";
 import s from "./ready.module.css";
 
 const GUARD = "__s04";
@@ -17,6 +18,7 @@ const GUARD = "__s04";
 export default function Ready({ tripId }: { tripId: string }) {
   const router = useRouter();
   const [data, setData] = useState<TripDetail | null>(null);
+  const [loadFailed, setLoadFailed] = useState(false);
   const [prompt, setPrompt] = useState<PromptState | null>(null);
   const [asking, setAsking] = useState(false);
   const viewSent = useRef(false);
@@ -24,6 +26,10 @@ export default function Ready({ tripId }: { tripId: string }) {
   useEffect(() => {
     api<TripDetail>(`/api/trips/${tripId}`).then(setData, (e) => {
       if (e instanceof ApiError && e.status === 404) router.replace("/home");
+      else {
+        console.error("[ready]", e);
+        setLoadFailed(true);
+      }
     });
     promptState().then(setPrompt);
   }, [tripId, router]);
@@ -43,9 +49,10 @@ export default function Ready({ tripId }: { tripId: string }) {
   // 알림 안내 카드가 보이면 한 번 보낸다
   useEffect(() => {
     if (!data || viewSent.current) return;
-    if (prompt === "off" || prompt === "blocked" || prompt === "ios") {
+    const card = cardState(prompt);
+    if (card) {
       viewSent.current = true;
-      track("notification_prompt_view", { state: prompt, screen: "S-04" });
+      track("notification_prompt_view", { state: card, screen: "S-04" });
     }
   }, [data, prompt]);
 
@@ -64,11 +71,22 @@ export default function Ready({ tripId }: { tripId: string }) {
     goHome();
   }
 
-  if (!data || prompt === null) return <main className={s.screen} />;
+  if (!data || prompt === null)
+    return (
+      <main className={s.screen}>
+        {loadFailed ? (
+          <div className={s.inner}>
+            <LoadFailed />
+          </div>
+        ) : null}
+      </main>
+    );
 
   const { trip, items, today } = data;
   const first = items[0]; // 서버가 권장 날짜 → 근거표 순서로 정렬해 준다
   const firstPast = first && !first.checked && first.rec_date < today;
+  const firstToday = first && !first.checked && first.rec_date === today; // 오늘이면 "오늘 할 일" 배지(decisions.md D-036)
+  const card = cardState(prompt);
 
   return (
     <main className={s.screen}>
@@ -94,17 +112,18 @@ export default function Ready({ tripId }: { tripId: string }) {
               title={first.name}
               why={first.why}
               custom={first.custom}
-              status={firstPast ? "past" : "upcoming"}
+              status={firstPast ? "past" : firstToday ? "today" : "upcoming"}
               date={formatMD(first.rec_date)}
             />
           </div>
         )}
 
-        {(prompt === "off" || prompt === "blocked" || prompt === "ios") && (
+        {card && (
           <NotificationPrompt
-            state={prompt}
+            state={card}
+            iphone={isIphone()}
             time={formatHour(trip.alert_hour)}
-            onAction={prompt === "ios" ? () => router.push("/install?from=card") : turnOn}
+            onAction={card === "ios" ? () => router.push("/install?from=card") : turnOn}
           />
         )}
 

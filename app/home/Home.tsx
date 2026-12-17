@@ -5,12 +5,13 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button, ChecklistItem, EmptyState, Header, InAppBanner, Notice, NotificationPrompt, TripCard } from "@/components/ds";
+import { LoadFailed } from "@/components/screen/LoadFailed";
 import { api } from "@/lib/api";
 import { saveCheck } from "@/lib/checks";
 import { ddayBadge, diffDays, formatMD, formatMonthDay, formatRange } from "@/lib/dates";
 import { track } from "@/lib/ga";
 import { createTripPath } from "@/lib/navigation";
-import { enableNotifications, promptState, type PromptState } from "@/lib/notify";
+import { cardState, enableNotifications, isIphone, promptState, type PromptState } from "@/lib/notify";
 import type { HomeData, HomeTrip } from "@/lib/types";
 import s from "./home.module.css";
 
@@ -21,6 +22,7 @@ export default function Home() {
   const [data, setData] = useState<HomeData | null>(null);
   const [checked, setChecked] = useState<Record<string, boolean>>({}); // 이번 화면에서 체크한 항목
   const [failed, setFailed] = useState(false);
+  const [loadFailed, setLoadFailed] = useState(false);
   const [prompt, setPrompt] = useState<PromptState | null>(null);
   const saving = useRef(new Set<string>());
   const viewSent = useRef(false);
@@ -35,19 +37,33 @@ export default function Home() {
   }, [router]);
 
   useEffect(() => {
-    api<HomeData>("/api/home").then(setData, (e) => console.error("[home]", e));
+    api<HomeData>("/api/home").then(setData, (e) => {
+      console.error("[home]", e);
+      setLoadFailed(true);
+    });
     promptState().then(setPrompt);
   }, []);
 
-  const showPrompt = !!data && data.trips.length > 0 && (prompt === "off" || prompt === "blocked" || prompt === "ios");
+  const card = data && data.trips.length > 0 ? cardState(prompt) : null;
   useEffect(() => {
-    if (showPrompt && !viewSent.current) {
+    if (card && !viewSent.current) {
       viewSent.current = true;
-      track("notification_prompt_view", { state: prompt, screen: "S-05" });
+      track("notification_prompt_view", { state: card, screen: "S-05" });
     }
-  }, [showPrompt, prompt]);
+  }, [card]);
 
-  if (!data) return <main className={s.screen} />;
+  if (!data)
+    return (
+      <main className={s.screen}>
+        {loadFailed ? (
+          <div className={s.inner}>
+            <div className={s.body}>
+              <LoadFailed />
+            </div>
+          </div>
+        ) : null}
+      </main>
+    );
   const { today, trips } = data;
 
   const counts = (t: HomeTrip): Counts => {
@@ -135,10 +151,11 @@ export default function Home() {
           ) : null}
 
           {/* 알림 안내 카드는 첫 여행 카드 위에 둔다(decisions.md D-029) */}
-          {showPrompt ? (
+          {card ? (
             <NotificationPrompt
-              state={prompt as "off" | "blocked" | "ios"}
-              onAction={prompt === "ios" ? () => router.push("/install?from=card") : turnOn}
+              state={card}
+              iphone={isIphone()}
+              onAction={card === "ios" ? () => router.push("/install?from=card") : turnOn}
             />
           ) : null}
 
