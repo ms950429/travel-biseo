@@ -1,5 +1,5 @@
 // GA4 (개발 설계서 8장, 기능명세서 6-1). 브라우저에서만 쓴다.
-// gtag는 send_page_view: false로 두고, page_view를 직접 보낸다. page_title은 화면 번호(S-01~S-11), user_id는 device_id.
+// gtag는 send_page_view: false로 두고, page_view를 직접 보낸다. page_title은 화면 번호(S-01~S-12), user_id는 device_id.
 // NEXT_PUBLIC_GA_ID가 없으면 아무것도 보내지 않는다.
 import { getDeviceId } from "./device-id";
 
@@ -48,6 +48,7 @@ export function screenOf(pathname: string): string | null {
   if (pathname === "/home") return "S-05";
   if (pathname === "/trips") return "S-11";
   if (pathname === "/settings/alerts") return "S-10";
+  if (pathname === "/privacy") return "S-12";
   if (/^\/trips\/[^/]+\/ready$/.test(pathname)) return "S-04";
   if (/^\/trips\/[^/]+\/items\/new$/.test(pathname)) return "S-08";
   if (/^\/trips\/[^/]+\/edit$/.test(pathname)) return "S-09";

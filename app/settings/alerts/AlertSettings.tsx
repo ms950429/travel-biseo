@@ -11,6 +11,7 @@ import { goBack } from "@/lib/back";
 import { track } from "@/lib/ga";
 import { cardState, enableNotifications, isIphone, promptState, type PromptState } from "@/lib/notify";
 import { LoadFailed } from "@/components/screen/LoadFailed";
+import { PolicyLink } from "@/components/screen/PolicyLink";
 import type { TripListData, TripListRow } from "@/lib/types";
 import s from "./alerts.module.css";
 
@@ -129,6 +130,9 @@ export default function AlertSettings() {
               시각이 같은 두 여행은 알림 하나로 합쳐요.
               <br />
               출발일이 지난 여행은 알림이 멈춰요.
+            </div>
+            <div className={s.policy}>
+              <PolicyLink />
             </div>
           </>
         ) : null}

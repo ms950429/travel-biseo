@@ -1,0 +1,53 @@
+/* S-12 개인정보 처리방침. 색·글자는 디자인 시스템 토큰만 쓴다(S-10과 같은 바탕). */
+.screen {
+  min-height: 100dvh;
+  background: var(--surface);
+}
+.inner {
+  max-width: 480px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding: 8px 16px calc(32px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: var(--navy);
+}
+.title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+.date {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-3);
+}
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+.p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-2);
+  word-break: keep-all;
+}
+.ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-2);
+  word-break: keep-all;
+}
+.ul li + li {
+  margin-top: 4px;
+}

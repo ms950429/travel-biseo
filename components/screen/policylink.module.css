@@ -1,0 +1,9 @@
+.link {
+  display: inline-block;
+  padding: 12px 4px; /* 누르는 영역을 넉넉히 */
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-3);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

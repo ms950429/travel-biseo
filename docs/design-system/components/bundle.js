@@ -278,7 +278,7 @@
     return h('div', { className: cx('scrim', p.inline ? 'scrim-inline' : 'scrim-fixed') }, box);
   }
   function Notice(p) {
-    if (p.tone === 'privacy') return h('p', { className: 'privacy' }, '서비스 개선을 위해 이용 기록을 익명으로 분석해요.', h('br'), '(개인정보는 받지 않아요.)');
+    if (p.tone === 'privacy') return h('p', { className: 'privacy' }, '서비스 개선을 위해 이용 기록을 익명으로 분석해요.', h('br'), '(이름·연락처 같은 개인정보는 받지 않아요.)');
     if (p.tone === 'error') return h('div', { className: 'notice-error', role: 'alert' }, h('b', null, p.title || '저장하지 못했어요.'), h('br'), p.children || '다시 시도해 주세요.');
     return h('div', { className: 'notice-warn' }, h('b', null, p.title), p.children ? h('br') : null, p.children);
   }

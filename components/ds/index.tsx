@@ -133,7 +133,7 @@ export function Notice(p: { tone?: "warn" | "error" | "privacy"; title?: ReactNo
       <p className="privacy">
         서비스 개선을 위해 이용 기록을 익명으로 분석해요.
         <br />
-        (개인정보는 받지 않아요.)
+        (이름·연락처 같은 개인정보는 받지 않아요.)
       </p>
     );
   if (p.tone === "error")

@@ -8,6 +8,7 @@ import { useRouter } from "next/navigation";
 import { Button, Character, Logo, Notice } from "@/components/ds";
 import { pageView } from "@/lib/ga";
 import { createTripPath } from "@/lib/navigation";
+import { PolicyLink } from "@/components/screen/PolicyLink";
 import { useDevice } from "./DeviceProvider";
 import s from "./start.module.css";
 
@@ -55,6 +56,7 @@ export default function StartScreen() {
           </Button>
           <div className={s.privacy}>
             <Notice tone="privacy" />
+            <PolicyLink />
           </div>
         </div>
       )}
