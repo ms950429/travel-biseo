@@ -12,6 +12,18 @@ body {
   overflow-x: hidden;
 }
 
+/* 화면 글자는 선택되지 않게 한다. 안드로이드 Chrome "탭하여 검색"이 글자를 누를 때 검색 창을 띄우지 않게(decisions.md D-064). 입력 칸은 그대로 */
+body {
+  -webkit-user-select: none;
+  user-select: none;
+}
+input,
+textarea,
+[contenteditable="true"] {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
 /* 날짜 칸: 기기 기본 달력을 쓰고(decisions.md D-012), 브라우저가 그리는 달력 아이콘 대신 디자인 시스템 아이콘을 둔다 */
 .inp input[type="date"] {
   -webkit-appearance: none;
