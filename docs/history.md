@@ -162,3 +162,4 @@
 | 2026-12-18 | design-system/components/AlertSettingRow/README.md | 아이폰 웹 문장 | 웹 푸시를 받을 수 없는 브라우저(카카오톡 등 앱 안 브라우저)면 NotificationPrompt `unsupported`를 둔다는 내용을 더함 | 코드·기능명세서(4장 22번)에 있는 unsupported 상태가 디자인 시스템 문서에 빠져 있었음(decisions.md D-032) | 2026-12-18 |
 | 2026-12-18 | QA/테스트케이스.csv | TC-S02-11 기대 결과 | browser 값을 "safari 또는 chrome" → "safari, chrome, other 중 하나(Safari는 safari, 아이폰 Chrome은 chrome)"로 | 코드·개발설계서 11장 15번의 browser 값 세 가지와 맞춤(decisions.md D-035) | 2026-12-18 |
 | 2026-12-18 | QA/QA리스트.csv | QA-076 | 결과 보류 → 통과, 확인일 2026-12-18, 메모에 비운 줄 수와 테스트 기기 다시 등록을 적음 | 배포 전 기록 정리를 마침 | 2026-12-18 |
+| 2026-12-18 | 항목근거표/국가별입국요건.csv | 일본 행 의약품 출처, 확인일 | 의약품 출처를 후생노동성 영문 페이지 → 주오사카 총영사관 "일본 여행 시 의약품(처방약) 반입 주의사항 안내"로, 확인일 2026-12-02 → 2026-12-18 | 옛 링크가 404(후생노동성이 페이지를 옮김). 한국어 안내로 바꿈(decisions.md D-054) | 2026-12-18 |

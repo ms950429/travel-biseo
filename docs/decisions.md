@@ -392,3 +392,10 @@
 - 이유: 배포 전에 문서 정리를 끝내기로 했다. bundle.js에 없으면 디자인 시스템 미리보기와 와이어프레임에서 이 상태들을 볼 수 없고, 디자인 시스템과 서비스가 다르게 남는다.
 - 다른 선택지: bundle.js는 그대로 두고 README에 "미리보기에는 없다"고만 적기(빠르지만 문서끼리 다르게 남는다). 1월 15일 최종 제출 전에 맞추기.
 - 반영한 곳: 디자인 시스템 bundle.js·Input README·NotificationPrompt와 ChecklistItem 미리보기, 와이어프레임 안의 디자인 시스템 사본과 canvas.json 기록, components/ds CountryChoice, app/trips/[id]/edit/EditTrip.tsx, app/globals.css
+
+### D-054 일본 약 반입 공식 링크를 주오사카 총영사관 한국어 안내로 바꾼다
+- 날짜: 2026-12-18
+- 정한 것: 국가별 입국 요건 일본 행의 "의약품 출처"를 후생노동성 영문 페이지(https://www.mhlw.go.jp/english/policy/health-medical/pharmaceuticals/01.html)에서 주오사카 대한민국 총영사관의 "일본 여행 시 의약품(처방약) 반입 주의사항 안내"(https://www.mofa.go.kr/jp-osaka-ko/brd/m_26891/view.do?seq=1945798, 주니가타 총영사관 작성 2026-09-03)로 바꾸고, 확인일을 2026-12-18로 한다. "의약품 반입" 칸의 내용은 그대로 둔다.
+- 이유: 배포 뒤 확인에서 S-07 "가져갈 약 반입 규정 확인"(일본)의 "공식 안내 보기"가 404였다. 후생노동성이 페이지를 옮겼다. 공식 링크 26개를 모두 열어 보니 깨진 것은 이것 하나였다. 사용자에게 한국어로 된 안내가 낫다고 보고 총영사관 안내를 골랐다.
+- 다른 선택지: 후생노동성의 같은 안내 새 주소(https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/kojinyunyu/topics/tp010401-1_00001.html). 영문이지만 "의약품 반입" 칸의 숫자(처방약 1개월분, 일반약 2개월분, 바르는 약 24개)가 그대로 있다. 총영사관 안내에는 이 숫자가 없고 성분 주의가 중심이다.
+- 반영한 곳: 항목 근거표 국가별 입국 요건 일본 행(claude.ai 원본과 docs 사본), data/countries.json
