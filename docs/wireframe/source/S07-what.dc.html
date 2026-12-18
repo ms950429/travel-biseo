@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>S-07 무엇인가요가 있는 항목</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="ds/travelsecretary/components/bundle.css">
+<script src="ds/travelsecretary/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#0f7a6b}a:hover{color:#0b6256}
+</style>
+</helmet>
+<div style="width: 360px; height: 780px; box-sizing: border-box; padding: 8px 16px 20px; display: flex; flex-direction: column; gap: 18px; background: #ffffff; font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', system-ui, sans-serif; color: #193656;">
+  <div style="display: flex; align-items: center; gap: 4px; height: 48px;">
+    <button type="button" aria-label="뒤로" style="width: 44px; height: 44px; border: none; background: none; color: #193656; display: flex; align-items: center; justify-content: center; margin-left: -12px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+    <span style="font-size: 14px; color: #4a5a73;">인도네시아 2/14</span>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 10px;">
+    <h1 style="margin: 0; font-size: 22px; font-weight: 800; line-height: 1.3;">All Indonesia 도착카드 작성</h1>
+  </div>
+  <div style="background: #f6f9fc; border-radius: 14px; padding: 12px 14px;">
+    <div style="font-size: 12px; font-weight: 600; color: #4a5a73;">권장 날짜</div>
+    <div style="font-size: 16px; font-weight: 700; margin-top: 4px;">2월 11일 (목) <span style="font-size: 13px; font-weight: 500; color: #4a5a73;">출발 D-3</span></div>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 8px;">
+    <div style="font-size: 16px; font-weight: 700;">무엇인가요</div>
+    <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #34425c; word-break: keep-all;">인도네시아 정부의 온라인 입국 신고서예요.<br>입국·세관·검역 신고를 하나로 합친 것이고, 작성하면 받는 QR 코드를 공항에서 보여 줘요.</p>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 8px;">
+    <div style="font-size: 16px; font-weight: 700;">왜 지금 챙겨야 하나요</div>
+    <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #34425c; word-break: keep-all;">도착 3일 전부터 작성할 수 있고, 입국 때 꼭 필요해요(무료).</p>
+  </div>
+  <a href="#" style="display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 0 14px; border: 1px solid #e3e9f0; border-radius: 14px; text-decoration: none; font-size: 14px; font-weight: 700;">공식 안내 보기 <span style="font-size: 12px; font-weight: 500; color: #4a5a73;">allindonesia.imigrasi.go.id</span></a>
+  <div style="flex-grow: 1;"></div>
+  <x-import component-from-global-scope="TravelSecretary.Button" full="{{yes}}" icon="check" style="width: 100%;">완료로 표시</x-import>
+  <x-import component-from-global-scope="TravelSecretary.Button" variant="danger" full="{{yes}}" style="width: 100%; margin-top: -8px;">목록에서 삭제</x-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":360,"height":780}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { yes: true };
+  }
+}
+</script>
+</body>
+</html>

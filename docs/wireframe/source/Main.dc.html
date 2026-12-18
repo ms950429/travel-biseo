@@ -15,7 +15,7 @@
 body{margin:0}
 </style>
 </helmet>
-<div style="width: 360px; height: 780px; box-sizing: border-box; padding: 56px 24px 24px; display: flex; flex-direction: column; align-items: center; background: linear-gradient(180deg, #f4faff 0%, #d9ecfb 100%); font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', system-ui, sans-serif; color: #193656;">
+<div style="width: 360px; height: 780px; box-sizing: border-box; padding: 56px 24px 12px; display: flex; flex-direction: column; align-items: center; background: linear-gradient(180deg, #f4faff 0%, #d9ecfb 100%); font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', system-ui, sans-serif; color: #193656;">
   <x-import component-from-global-scope="TravelSecretary.Logo" height="{{logoH}}"></x-import>
   <p style="margin: 20px 0 0; font-size: 16px; line-height: 1.6; text-align: center; color: #34425c;">내 여행에 맞는 준비 목록을 만들고<br>챙길 날이 되면 알려드려요</p>
   <div style="margin-top: 36px;">
@@ -30,6 +30,7 @@ body{margin:0}
   <x-import component-from-global-scope="TravelSecretary.Button" full="{{yes}}" style="width: 100%;">여행 만들기</x-import>
   <div style="margin-top: 14px; text-align: center;">
     <x-import component-from-global-scope="TravelSecretary.Notice" tone="privacy"></x-import>
+    <a href="#" style="display: inline-block; padding: 12px 4px; font-size: 12px; font-weight: 500; color: #4a5a73; text-decoration: underline; text-underline-offset: 2px;">개인정보 처리방침</a>
   </div>
 </div>
 </x-dc>
