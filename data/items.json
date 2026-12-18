@@ -86,7 +86,7 @@
     "days_before": 3,
     "cond": {},
     "why": "출발 3일 전쯤이면 단기 예보로 옷을 정할 수 있어요",
-    "source": "https://www.weather.go.kr",
+    "source": "",
     "order": 10
   },
   {
@@ -468,7 +468,7 @@
       ]
     },
     "why": "1인 USD 800(술 2L·USD 400, 향수 100ml 별도)을 넘으면 입국 때 신고해야 해요",
-    "source": "https://www.customs.go.kr/kcs/cm/cntnts/cntntsView.do?cntntsId=829&mi=2842",
+    "source": "https://www.customs.go.kr/kcs/cm/cntnts/cntntsView.do?mi=2837&cntntsId=829",
     "order": 41
   },
   {
