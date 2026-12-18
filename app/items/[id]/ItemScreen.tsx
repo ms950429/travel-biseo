@@ -134,6 +134,13 @@ export default function ItemScreen({ itemId, from }: { itemId: string; from: "ho
           </div>
         </div>
 
+        {!item.custom && item.what ? (
+          <div className={s.why}>
+            <div className={s.whyT}>무엇인가요</div>
+            <p className={s.whyP}><Sentences text={item.what} /></p>
+          </div>
+        ) : null}
+
         {!item.custom && item.why ? (
           <div className={s.why}>
             <div className={s.whyT}>왜 지금 챙겨야 하나요</div>

@@ -16,7 +16,7 @@ export type ItemDbRow = {
 };
 export const ITEM_COLUMNS = "item_id, source, evidence_id, custom_name, days_before, rec_date, checked, created_at";
 
-/** 이름·"왜 지금"·링크는 근거표의 최신 값으로 채운다(기능명세서 4장 19번). */
+/** 이름·"무엇인가요"·"왜 지금"·링크는 근거표의 최신 값으로 채운다(기능명세서 4장 19번). */
 export function toItemRow(r: ItemDbRow, country: string): ItemRow {
   const ev = r.evidence_id ? evidence(r.evidence_id) : undefined;
   return {
@@ -25,6 +25,7 @@ export function toItemRow(r: ItemDbRow, country: string): ItemRow {
     evidence_id: r.evidence_id,
     name: ev ? ev.name : (r.custom_name ?? ""),
     why: ev ? whyText(ev, country) : null,
+    what: ev?.what ?? null,
     link: ev ? officialLink(ev, country) : null,
     days_before: r.days_before,
     rec_date: r.rec_date,

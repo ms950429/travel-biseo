@@ -74,6 +74,7 @@ const items = itemRows.map((r, i) => {
     days_before: Number(m[1]),
     cond: parseCond(r["적용 조건"], r.ID),
     why: r["왜 지금 (알림 한 줄)"],
+    ...(r["무엇인가요"] ? { what: r["무엇인가요"] } : {}), // 무엇인지 설명이 필요한 항목만(S-07)
     source: r["공식 출처"],
     order: i + 1,
   };

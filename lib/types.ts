@@ -22,6 +22,7 @@ export type ItemRow = {
   evidence_id: string | null;
   name: string;
   why: string | null;
+  what: string | null; // "무엇인가요"(S-07)
   link: string | null;
   days_before: number;
   rec_date: DateStr;

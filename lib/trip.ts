@@ -19,6 +19,7 @@ export type EvidenceItem = {
   days_before: number;
   cond: { country?: string[]; companion?: string[]; style?: string[]; bali?: boolean };
   why: string;
+  what?: string; // "무엇인가요"(S-07). 설명이 필요한 항목만 있다
   source: string;
   order: number;
   retired?: boolean;
