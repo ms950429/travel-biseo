@@ -161,3 +161,4 @@
 | 2026-12-18 | design-system/components/NotificationPrompt/README.md | 첫 문단 | 카드를 두는 경우에 "웹 푸시를 받을 수 없는 브라우저"를 더함 | 코드·기능명세서(4장 22번)에 있는 unsupported 상태가 디자인 시스템 문서에 빠져 있었음(decisions.md D-032) | 2026-12-18 |
 | 2026-12-18 | design-system/components/AlertSettingRow/README.md | 아이폰 웹 문장 | 웹 푸시를 받을 수 없는 브라우저(카카오톡 등 앱 안 브라우저)면 NotificationPrompt `unsupported`를 둔다는 내용을 더함 | 코드·기능명세서(4장 22번)에 있는 unsupported 상태가 디자인 시스템 문서에 빠져 있었음(decisions.md D-032) | 2026-12-18 |
 | 2026-12-18 | QA/테스트케이스.csv | TC-S02-11 기대 결과 | browser 값을 "safari 또는 chrome" → "safari, chrome, other 중 하나(Safari는 safari, 아이폰 Chrome은 chrome)"로 | 코드·개발설계서 11장 15번의 browser 값 세 가지와 맞춤(decisions.md D-035) | 2026-12-18 |
+| 2026-12-18 | QA/QA리스트.csv | QA-076 | 결과 보류 → 통과, 확인일 2026-12-18, 메모에 비운 줄 수와 테스트 기기 다시 등록을 적음 | 배포 전 기록 정리를 마침 | 2026-12-18 |
