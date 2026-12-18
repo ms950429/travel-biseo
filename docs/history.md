@@ -157,3 +157,7 @@
 | 2026-12-18 | design-system/components/NotificationPrompt/preview.html(원본에만 있는 파일) | 미리보기 카드 | "차단됨 · 홈 화면 아이콘으로 연 아이폰", "알림을 받을 수 없는 브라우저" 상태를 더하고 카드 높이를 470 → 750으로 | decisions.md D-053 | 2026-12-18 |
 | 2026-12-18 | design-system/components/ChecklistItem/preview.html(원본에만 있는 파일) | 미리보기 카드 | "가장 먼저 할 일 · 목록 준비 완료(S-04)"(COM-05, 두 문장 "왜 지금")를 더하고 카드 높이를 560 → 700으로 | decisions.md D-053 | 2026-12-18 |
 | 2026-12-18 | wireframe/source/canvas.json | designSystems 기록 | 디자인 시스템 버전 1797489642-8cf8 → 1797534729-e7af, copiedAt을 바꿈 | 와이어프레임 안의 디자인 시스템 사본을 새 bundle.js로 바꿈(decisions.md D-053) | 2026-12-18 |
+| 2026-12-18 | design-system/README.md | 홈(S-05) 줄, 알림 설정(S-10) 줄 | NotificationPrompt를 두는 경우에 "웹 푸시를 받을 수 없는 브라우저"를 더함 | 코드·기능명세서(4장 22번)에 있는 unsupported 상태가 디자인 시스템 문서에 빠져 있었음(decisions.md D-032) | 2026-12-18 |
+| 2026-12-18 | design-system/components/NotificationPrompt/README.md | 첫 문단 | 카드를 두는 경우에 "웹 푸시를 받을 수 없는 브라우저"를 더함 | 코드·기능명세서(4장 22번)에 있는 unsupported 상태가 디자인 시스템 문서에 빠져 있었음(decisions.md D-032) | 2026-12-18 |
+| 2026-12-18 | design-system/components/AlertSettingRow/README.md | 아이폰 웹 문장 | 웹 푸시를 받을 수 없는 브라우저(카카오톡 등 앱 안 브라우저)면 NotificationPrompt `unsupported`를 둔다는 내용을 더함 | 코드·기능명세서(4장 22번)에 있는 unsupported 상태가 디자인 시스템 문서에 빠져 있었음(decisions.md D-032) | 2026-12-18 |
+| 2026-12-18 | QA/테스트케이스.csv | TC-S02-11 기대 결과 | browser 값을 "safari 또는 chrome" → "safari, chrome, other 중 하나(Safari는 safari, 아이폰 Chrome은 chrome)"로 | 코드·개발설계서 11장 15번의 browser 값 세 가지와 맞춤(decisions.md D-035) | 2026-12-18 |
